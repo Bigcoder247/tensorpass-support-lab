@@ -52,6 +52,7 @@ test('unsupported and personal gates do not call the help-doc tool', () => {
 test('the no-key state is explicit and the page has no duplicate AI Connect element', () => {
   assert.match(html, /Optional AI Connect mode/);
   assert.match(html, /No public TensorPass site key is configured/);
+  assert.doesNotMatch(html, /Powered by AI Connect/);
   assert.doesNotMatch(html, /<script[^>]+aiconnect-elements/);
   assert.equal((html.match(/<aiconnect-chat\b/g) || []).length, 0);
 });
