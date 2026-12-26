@@ -182,7 +182,51 @@
     .connect-option aiconnect-chat { margin-top:10px; }
     .demo-label { margin:14px 19px 0; color:#64748b; font:500 10px 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
     .chat-history .chat-turn:first-child { margin-top:10px; }
-    @media (max-width:560px) { .chat-turn.user { padding-left:4%; } .chat-turn.assistant { grid-template-columns:28px minmax(0,1fr); } .chat-turn.assistant .chat-bubble { padding:18px; font-size:16px; } .chat-turn.assistant .chat-bubble p, .chat-turn.assistant .chat-bubble .answer-block p { font-size:16px; } }
+    #overview .hero { margin-bottom:12px; }
+    #overview .hero .human-note { display:none; }
+    #overview .hero .lede { max-width:560px; margin-bottom:0; }
+    #overview .panel-meta, #overview .demo-cta, #overview .demo-label, #overview .suggestions, #overview .support-links { display:none; }
+    #overview .chat-history { min-height:190px; max-height:250px; padding-top:14px; }
+    #overview .panel-head { padding:12px 16px; }
+    .rail-bottom { max-width:190px; }
+    .rail .eyebrow, .demo-pill, .panel-meta, .demo-cta { display:none; }
+    @media (max-width:900px) {
+      html, body { width:100%; max-width:100%; overflow-x:hidden; }
+      .app, main, .workspace, .subview, .grid, .panel, .chat-history, .composer, .composer form { min-width:0; max-width:100%; }
+      .app { display:block; }
+      .rail { height:54px; padding:0 14px; flex-direction:row; align-items:center; }
+      .brand { padding:0; min-width:0; }
+      .rail .eyebrow, .rail-bottom, .nav { display:none; }
+      .topbar { height:44px; padding:0 14px; }
+      .workspace { padding:14px 14px 24px; }
+      .hero { margin-bottom:10px; }
+      .grid { display:block; }
+      .chat-turn.assistant { grid-template-columns:28px minmax(0,1fr); width:100%; }
+      .chat-turn.assistant .chat-bubble { width:100%; min-width:0; }
+      .chat-history { min-height:180px; max-height:220px; }
+    }
+    @media (max-width:560px) {
+      .topbar .crumb { max-width:60%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .top-actions { gap:0; }
+      .top-actions .github { display:none; }
+      #overview .hero h1 { font-size:30px; margin-bottom:6px; }
+      #overview .hero .eyebrow, #overview .hero .ai-connect-note { display:none; }
+      #overview .hero .lede { font-size:13px; line-height:1.4; }
+      #overview .chat-history { min-height:150px; max-height:180px; padding:12px 14px 8px; }
+      .chat-turn { margin-bottom:14px; }
+      .chat-turn.user { padding-left:4%; }
+      .chat-turn.assistant { grid-template-columns:28px minmax(0,1fr); }
+      .chat-turn.assistant .chat-bubble { padding:15px; }
+      .chat-turn.assistant .chat-bubble p, .chat-turn.assistant .chat-bubble .answer-block p { font-size:15px; line-height:1.45; }
+      .chat-turn.assistant .chat-bubble .answer-lead { font-size:17px; }
+      .composer { padding:10px 14px 12px; }
+      .composer form { gap:6px; }
+      .upload-button span { display:none; }
+      .upload-button { width:38px; padding:0; }
+      .voice-button { width:38px; }
+      .composer input { flex:1 1 130px; min-width:0; width:0; }
+      .primary { padding:0 11px; }
+    }
     @media (max-width:900px) { .app { grid-template-columns:1fr; } .rail { padding:14px 15px; } .brand { padding:0 3px 12px; } .rail .eyebrow,.rail-bottom { display:none; } .nav { grid-template-columns:repeat(5,1fr); } .nav button { justify-content:center; padding:9px 4px; font-size:11px; gap:5px; text-align:center; } .nav i { display:none; } .topbar { padding:0 20px; } .workspace { padding:26px 20px 38px; } .hero { display:block; } .hero-note { margin-top:17px; } .grid { grid-template-columns:1fr; } }
     @media (max-width:560px) { .topbar { height:62px; } .github { display:none; } .workspace { padding:22px 14px; } .nav button { font-size:10px; } h1 { font-size:36px; } .composer form { display:grid; grid-template-columns:1fr auto; } .support-links { grid-template-columns:1fr; } }
   </style>
@@ -205,7 +249,7 @@
       <header class="topbar"><div class="crumb"><b>TensorPass Support Lab</b> / AI Connect</div><div class="top-actions"><span class="demo-pill"><span class="dot"></span>LIVE</span><a class="github" href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noreferrer">View AI Connect ↗</a></div></header>
       <section class="workspace">
         <div id="overview" class="subview active">
-          <div class="hero"><div><div class="eyebrow">TensorPass support</div><h1>Stuck with AI Wallet? Let's fix it together.</h1><p class="ai-connect-note">Built with TensorPass AI Connect - it answers using the visitor's own AI.</p><p class="lede">Tell me what happened. I’ll check the support notes, use the browser or device you mention, and give you one clear next step.</p></div><div class="human-note">Clear answers for wallet connections, AI Connect setup, and clean bug handoffs.</div></div>
+          <div class="hero"><div><div class="eyebrow">TensorPass support</div><h1>Stuck with AI Wallet? Let's fix it together.</h1><p class="ai-connect-note">AI Connect is available when you want to use your own ChatGPT or Claude.</p><p class="lede">Tell me what happened. I’ll check the support notes, use the browser or device you mention, and give you one clear next step.</p></div><div class="human-note">Clear answers for wallet connections, AI Connect setup, and clean bug handoffs.</div></div>
           <div class="grid"><section class="panel copilot" id="copilotPanel"><div class="panel-head"><span class="panel-title">Support Copilot</span><span class="panel-meta">AI CONNECT / MCP READY</span></div><span class="ai-connect-badge">Powered by AI Connect</span><p class="integration-note">Try the support conversation immediately — no account or sign-in needed.</p><div class="demo-cta"><strong>Demo mode is ready</strong><button type="button" data-demo-focus="question">Try Demo Chat Without Signing In →</button><span>Uses the local support docs, memory, and support-tool workflow.</span></div><div class="demo-label">No-login demo chat</div><div class="legacy-chat-controls"><div class="suggestions"><button class="suggestion">Why does chat fail every question?</button><button class="suggestion">How do I use a site key?</button><button class="suggestion">What should I include in a bug report?</button></div><div class="chat-history" id="chatHistory"><div class="chat-turn user"><div class="chat-bubble">I am using Brave browser</div></div><div class="chat-turn assistant"><div class="chat-avatar">TP</div><div class="chat-bubble"><div class="answer-block"><p class="answer-lead">Got it - Brave. Since Brave is Chromium like Chrome, let's do the Chrome fix...</p><p>Try refresh and Connect again. What do you see now?</p></div></div></div></div><div class="composer"><div class="composer-note">Ask anything · your conversation stays on screen</div><form id="askForm"><label class="upload-button" title="Upload screenshot">📎 <span>Upload screenshot</span><input id="screenshot" type="file" accept="image/*" /></label><button class="voice-button" id="voiceButton" type="button" aria-label="Use voice input" title="Use voice input">🎤</button><span class="voice-status" id="voiceStatus"></span><input id="question" aria-label="Support question" placeholder="Type your question..." autocomplete="off" /><button class="primary" type="submit">Send ↗</button></form></div></div><details class="connect-option"><summary>Want it to use your own ChatGPT/Claude? Connect your AI here.</summary><aiconnect-chat variant="inline" mcp="/api/mcp" credit system="You are a TensorPass Support Specialist. Think step by step: 1) What is the user really saying? 2) What do I already know? 3) Which tool? 4) What is ONE next step for THEIR browser/device? Then answer in human words, 2-3 short paragraphs. For every product question, call search_help_docs first. Call check_wallet_status when browser or device guidance matters. Call create_bug_report only when the user asks to report a bug or the documented fix does not solve the problem. Never invent a feature, price, fix, or tool result. Do not ask a question you already know the answer to."></aiconnect-chat></details></section></div>
           <div class="support-links"><a class="support-link" href="#" data-view-link="tickets"><strong>Bug Reports ↗</strong><span>See how a user problem becomes a clear, reproducible handoff.</span></a><a class="support-link" href="#" data-view-link="knowledge"><strong>Help Articles ↗</strong><span>Browse the short answers behind the Copilot.</span></a></div>
         </div>
@@ -247,7 +291,9 @@
     function isSmallTalk(query) { return /^(hi|hello|hey|heyy|yo|what's up|whats up|good morning|good afternoon|good evening|good day|how are you|how far|thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalize(query)); }
     async function collectSupportContext(query) {
       if (isSmallTalk(query)) return { docs:null, wallet:null };
-      const docs = await callMcpTool('search_help_docs', { query });
+      const recentTurns = memory.slice(-5).map(turn=>`${turn.role}: ${turn.text}`).join('\n');
+      const contextQuery = [query, conversationFacts.browser && `Browser: ${conversationFacts.browser}`, conversationFacts.device && `Device: ${conversationFacts.device}`, recentTurns && `Recent turns:\n${recentTurns}`].filter(Boolean).join('\n');
+      const docs = await callMcpTool('search_help_docs', { query:contextQuery });
       const lower = normalize(query);
       const needsWallet = /wallet|connect|chrome|firefox|brave|iphone|android|browser|device|not working|fail|cant/.test(lower) || Boolean(conversationFacts.browser || conversationFacts.device);
       const wallet = needsWallet ? await callMcpTool('check_wallet_status', { surface: conversationFacts.browser || conversationFacts.device || 'all' }) : null;
@@ -264,7 +310,7 @@
       const clean = String(doc.answer).replace(/\n\d+\.\s*/g, ' ').replace(/\s+/g, ' ').trim();
       return `<p class="answer-lead">Let's take this one step at a time.</p><p>${esc(clean)}</p><p>Tell me what you see after that step.</p>`;
     }
-    function intentReply(query) {
+    function intentReply(query, supportContext={}) {
       const normalized=normalize(query);
       if (normalized==='how are you') return `<div class="answer-block"><p>I'm good, thanks for asking! What about you — what do you need help with?</p></div>`;
       if (normalized==='hi') return `<div class="answer-block"><p>Hi! Good to see you. Are you having trouble with AI Wallet, or do you need help setting up AI Connect? Tell me what happened and we'll fix it together.</p></div>`;
@@ -275,7 +321,7 @@
       if (normalized==='how far') return `<div class="answer-block"><p>Hey! What are we fixing today?</p></div>`;
       if (/^(thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalized)) return `<div class="answer-block"><p>Glad it worked! Anything else you need help with?</p></div>`;
       if (/^(i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized)) return `<div class="answer-block"><p>Okay, thanks for trying that. Since that didn't work, let's try the next fix. Tell me what you see now — a blank screen or an error?</p></div>`;
-      if (normalized==='chrome' && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Chrome — perfect, let's do the Chrome fix.</p><p class="answer-step"><strong>Refresh the page and click Connect again.</strong></p><p>Did it work?</p></div>`;
+      if (normalized==='chrome' && conversationFacts.lastIntent==='wallet-connect') { const status=Array.isArray(supportContext.wallet?.result)&&supportContext.wallet.result.some(item=>/chrome|brave|edge/i.test(item.surface)); return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Chrome — perfect, let's do the Chrome fix.</p><p class="answer-step"><strong>${status?'Refresh the page and click Connect again.':'Refresh the page and click Connect again, then tell me what you see.'}</strong></p><p>Did it work?</p></div>`; }
       if (normalized==='firefox' && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Firefox — let's try the Firefox fix.</p><p class="answer-step"><strong>Refresh the page and click Connect again.</strong></p><p>Tell me what you see after that.</p></div>`;
       if (/^(no|nope|nah|still no)$/.test(normalized) && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Okay, since that didn't work, let's try the next one.</p><p class="answer-step"><strong>Check you are signed into ChatGPT, then try again.</strong></p><p>What do you see now?</p></div>`;
       if (/abeg help|omo e no dey work|this thing don tire me|frustrated|angry|annoyed/.test(normalized)) return `<div class="answer-block"><p class="answer-lead">I hear you, this is annoying. Let's fix it together.</p><p class="answer-step"><strong>Refresh the page and try Connect again.</strong></p><p>Tell me what you see after that.</p></div>`;
@@ -283,9 +329,11 @@
       return '';
     }
     async function buildAnswer(query, supportContext={}) {
-      const special=intentReply(query); if (special) return special;
-      const toolDocs = Array.isArray(supportContext.docs?.results) ? supportContext.docs.results : [];
-      const matches = toolDocs.length ? toolDocs.map(doc=>({doc,score:Number(doc.score)||0})) : search(query);
+      if (isSmallTalk(query)) return intentReply(query, supportContext);
+      if (supportContext.toolError || !Array.isArray(supportContext.docs?.results)) return `<div class="answer-block"><p class="answer-lead">I couldn't reach the support notes just now.</p><p>I don't want to guess at a wallet or browser fix without checking them.</p><p>Try again in a moment, and I'll check the support notes before answering.</p></div>`;
+      const toolDocs = supportContext.docs.results;
+      const special=intentReply(query, supportContext); if (special && toolDocs.length) return special;
+      const matches = toolDocs.map(doc=>({doc,score:Number(doc.score)||0}));
       if (!matches.length) return `<div class="answer-block"><p class="answer-lead">I don't want to guess and send you in the wrong direction.</p><p>Tell me the exact screen, message, or step where things stop.</p><p>Try that one detail and I'll narrow it down.</p></div><button class="agent-notes-toggle" type="button">Show support notes for agent</button><div class="agent-notes">No matching help article. Offer a bug report with the exact wording, browser, device, and version.</div>`;
       const top=matches[0].doc;
       return `<div class="answer-block">${humanAnswer(top, query)}</div><button class="agent-notes-toggle" type="button">Show support notes for agent</button><div class="agent-notes">Keep the user's browser, device, version, exact step, and any error message. Do not record passwords or recovery words.</div>`;
@@ -302,7 +350,7 @@
     function renderTickets(){document.getElementById('ticketList').innerHTML=state.tickets.map(t=>`<div class="list-item"><strong>${esc(t.id)} · ${esc(t.title)}</strong><p>${esc(t.evidence)}</p><span class="badge">${esc(t.priority)} · ${esc(t.status)} · demo only</span></div>`).join('');}
     document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));document.getElementById(btn.dataset.view).classList.add('active');}));
     document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',(e)=>{e.preventDefault(); const target=link.dataset.viewLink; document.querySelector(`.nav button[data-view="${target}"]`)?.click();}));
-    document.querySelectorAll('.panel-meta').forEach(label=>{ if(label.textContent.includes('AI CONNECT / MCP READY')) label.textContent='READY'; }); document.querySelectorAll('.demo-cta strong').forEach(label=>{ if(label.textContent.trim()==='Demo mode is ready') label.textContent='Start here'; }); document.querySelectorAll('.demo-cta span').forEach(label=>{ if(label.textContent.includes('Uses the local support docs, memory, and support-tool workflow.')) label.textContent='No sign-in required.'; });
+    document.querySelectorAll('.panel-meta').forEach(label=>{ if(label.textContent.includes('AI CONNECT / MCP READY')) label.textContent='READY'; }); document.querySelectorAll('.demo-cta strong').forEach(label=>{ if(label.textContent.trim()==='Demo mode is ready') label.textContent='Start here'; }); document.querySelectorAll('.demo-cta span').forEach(label=>{ if(label.textContent.includes('Uses the local support docs, memory, and support-tool workflow.')) label.textContent='No sign-in required.'; }); document.querySelectorAll('.demo-label').forEach(label=>{ label.textContent='Example conversation'; });
     document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{const isFocused=btn.closest('.subview').id==='copilot'; const input=document.getElementById(isFocused?'question2':'question'); input.value=btn.textContent; input.focus();}));
     document.querySelectorAll('[data-demo-focus]').forEach(btn=>btn.addEventListener('click',()=>{ const input=document.getElementById(btn.dataset.demoFocus); input?.focus(); input?.scrollIntoView({behavior:'smooth',block:'center'}); }));
     wireForm('askForm','question','chatHistory'); wireForm('askForm2','question2','chatHistory2'); uploadScreenshot('screenshot','chatHistory'); uploadScreenshot('screenshot2','chatHistory2'); wireVoice('voiceButton','question','askForm','chatHistory','voiceStatus'); wireVoice('voiceButton2','question2','askForm2','chatHistory2','voiceStatus2'); loadData();
