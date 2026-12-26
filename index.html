@@ -291,6 +291,7 @@
       if (/\bopera\b/.test(lower)) conversationFacts.browser='Opera';
       if (/\biphone\b|\bios\b/.test(lower)) conversationFacts.device='iPhone';
       if (/\bandroid\b/.test(lower)) conversationFacts.device='Android';
+      if ((conversationFacts.browser || conversationFacts.device) && !conversationFacts.lastIntent) conversationFacts.lastIntent='wallet-connect';
       if (/wallet|connect|cant connect|can't connect|no work|not working|fail/.test(lower)) conversationFacts.lastIntent='wallet-connect';
       conversationFacts.lastQuestion=query;
       if (/^(no|nope|nah|still no|it no work|not working|still fails)$/.test(lower)) conversationFacts.lastFix=Math.max(conversationFacts.lastFix,1);
@@ -299,6 +300,7 @@
     const starterQuestion = 'I am using Brave browser';
     const starterAnswer = 'Got it - Brave. Since Brave is Chromium like Chrome, let\'s do the Chrome fix... Try refresh and Connect again. What do you see now?';
     recordFacts(starterQuestion);
+    conversationFacts.lastIntent='wallet-connect';
     memory.push({role:'user',text:starterQuestion},{role:'assistant',text:starterAnswer});
     async function callMcpTool(name, args) {
       const response = await fetch('/api/mcp', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ jsonrpc:'2.0', id:`demo-${Date.now()}-${name}`, method:'tools/call', params:{ name, arguments:args } }) });
