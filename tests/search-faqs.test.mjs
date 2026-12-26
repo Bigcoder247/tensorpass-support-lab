@@ -30,7 +30,7 @@ test('bug report tool creates a structured unsubmitted draft', async () => {
     title: 'Demo report', severity: 'P2', environment: 'Firefox on Windows', steps: 'Open the page and connect',
     expected: 'Connection succeeds', actual: 'Connection does not complete', workaround: 'Try a clean profile',
   });
-  assert.match(report.reportId, /^DEMO-/);
+  assert.match(report.reportId, /^SUPPORT-/);
   assert.equal(report.status, 'draft-for-review');
   assert.equal(report.environment, 'Firefox on Windows');
 });
