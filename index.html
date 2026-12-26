@@ -335,7 +335,7 @@
     }
     function isSmallTalk(query) { return /^(hi|hello|hey|heyy|yo|what's up|whats up|good morning|good afternoon|good evening|good day|how are you|how far|thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalize(query)); }
     function isProductQuestion(query) { return /tensorpass|wallet|ai connect|aiconnect|chatgpt|claude|wordpress|site key|mcp|connect|browser|firefox|chrome|brave|iphone|android/.test(normalize(query)); }
-    function isBlockedIntent(query) { const normalized=normalize(query); return /\b(fuck|fucking|shit|bitch|asshole|sex|porn|nude|dick|pussy|blowjob|horny)\b/.test(normalized) || /i\s*(don't|dont)\s*need\s*help|i\s*wanna\s*(fuck|have sex)|i\s*want\s*you|i\s*love\s*you|who\s*are\s*you/.test(normalized) || /^[a-z]{7,}$/.test(normalized.replace(/\s/g,'')); }
+    function isBlockedIntent(query) { const normalized=normalize(query); return /\b(fuck|fucking|shit|bitch|asshole|sex|porn|nude|dick|pussy|blowjob|horny)\b/.test(normalized) || /i\s*(don't|dont)\s*need\s*help|i\s*wanna\s*(fuck|have sex)|i\s*want\s*you|i\s*love\s*you|who\s*are\s*you/.test(normalized) || /^[a-z]{7,}$/.test(normalized); }
     function classifyIntent(query) {
       const normalized=normalize(query);
       if (isSmallTalk(query)) return 'small-talk';
