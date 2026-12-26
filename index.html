@@ -233,11 +233,11 @@
     }
     @media (max-width:560px) {
       #overview .chat-history { min-height:0; max-height:270px; overflow-y:visible; }
-      .composer form { display:grid; grid-template-columns:38px 38px minmax(130px,1fr) 64px; align-items:stretch; gap:6px; }
+      .composer form { display:grid; grid-template-columns:36px 36px minmax(130px,1fr) 56px; align-items:stretch; gap:4px; }
       .composer form .voice-status { display:none; }
       .composer form .upload-button, .composer form .voice-button, .composer form .primary, .composer form input { min-height:40px; height:40px; }
       .composer form input { grid-column:3; width:auto; min-width:0; flex:none; }
-      .composer form .primary { grid-column:4; min-width:64px; }
+      .composer form .primary { grid-column:4; min-width:56px; padding:0 6px; }
     }
     @media (max-width:900px) { .app { grid-template-columns:1fr; } .rail { padding:14px 15px; } .brand { padding:0 3px 12px; } .rail .eyebrow,.rail-bottom { display:none; } .nav { grid-template-columns:repeat(5,1fr); } .nav button { justify-content:center; padding:9px 4px; font-size:11px; gap:5px; text-align:center; } .nav i { display:none; } .topbar { padding:0 20px; } .workspace { padding:26px 20px 38px; } .hero { display:block; } .hero-note { margin-top:17px; } .grid { grid-template-columns:1fr; } }
     @media (max-width:560px) { .topbar { height:62px; } .github { display:none; } .workspace { padding:22px 14px; } .nav button { font-size:10px; } h1 { font-size:36px; } .composer form { display:grid; grid-template-columns:1fr auto; } .support-links { grid-template-columns:1fr; } }
