@@ -1,5 +1,7 @@
 # TensorPass Support Lab
 
+**Live demo:** https://tensorpass-support-lab.vercel.app
+
 **A support-operations companion for TensorPass AI Connect.**
 
 > **Portfolio note:** This is an independent, demo-only project built from public AI Connect documentation and public GitHub issue evidence. It is not an official TensorPass product, does not use production access, and does not claim to resolve any TensorPass issue.
