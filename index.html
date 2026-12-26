@@ -427,7 +427,7 @@
     document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{const isFocused=btn.closest('.subview').id==='copilot'; const input=document.getElementById(isFocused?'question2':'question'); input.value=btn.textContent; input.focus();}));
     document.querySelectorAll('[data-demo-focus]').forEach(btn=>btn.addEventListener('click',()=>{ const input=document.getElementById(btn.dataset.demoFocus); input?.focus(); input?.scrollIntoView({behavior:'smooth',block:'center'}); }));
     const aiConnectSummary=document.querySelector('.connect-option summary'); if(aiConnectSummary) aiConnectSummary.textContent='Use your own AI with AI Connect';
-    const aiConnectNote=document.querySelector('.connect-unavailable'); if(aiConnectNote) aiConnectNote.textContent='Connect ChatGPT, Claude, Gemini, or OpenRouter here to test the real visitor-owned AI flow. The no-login demo above is ready when you just want to test the support conversation.';
+    const aiConnectNote=document.querySelector('.connect-unavailable'); if(aiConnectNote) aiConnectNote.textContent='A TensorPass sign-in alone is not enough to answer questions. Install AI Wallet in Brave and connect ChatGPT, Claude, or Gemini, or sign in with OpenRouter. The no-login demo above is ready when you just want to test the support conversation.';
     const aiConnectElement=document.querySelector('aiconnect-chat'); if(aiConnectElement) aiConnectElement.setAttribute('free-answers','false');
     ensureSupportBotIdentity();
     const cleanStarterHtml=document.getElementById('chatHistory').innerHTML;
