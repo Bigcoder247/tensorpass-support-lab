@@ -1,3 +1,7 @@
+Built with AI Connect | MCP tools: search_help_docs, check_wallet_status, create_bug_report
+
+[TensorPass AI Connect](https://github.com/tensorpass/aiconnect)
+
 # TensorPass Support Lab
 
 **Live demo:** https://tensorpass-support-lab.vercel.app
