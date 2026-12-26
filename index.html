@@ -316,8 +316,8 @@
       const normalized=normalize(query);
       if (isSmallTalk(query)) return 'small-talk';
       if (/i\s*(don't|dont)\s*need\s*help|i\s*want\s*you|i\s*love\s*you|who\s*are\s*you|meaning\s*of\s*life|tell\s*me\s*a\s*joke/.test(normalized)) return 'personal';
-      if (isUnclearMessage(query)) return 'unclear';
       if (isProductQuestion(query) || (conversationFacts.lastIntent==='wallet-connect' && /^(no|nope|nah|still no|i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized))) return 'product';
+      if (isUnclearMessage(query)) return 'unclear';
       return 'unsupported';
     }
     function scopeReply() { return `<div class="answer-block"><p class="answer-lead">I’m here to help with TensorPass, AI Wallet, or AI Connect.</p><p>What’s going wrong?</p></div>`; }
