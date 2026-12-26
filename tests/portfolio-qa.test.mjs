@@ -40,5 +40,7 @@ test('homepage presents one prominent AI Connect path without stale copy', () =>
   assert.match(html, /class="ai-connect-callout"/);
   assert.match(html, /data-open-ai-connect/);
   assert.match(html, /Connect your AI with AI Connect/);
+  assert.match(html, /minimum necessary tool/);
+  assert.match(html, /Do not call both support tools/);
   assert.doesNotMatch(html, /LOCAL DEMO|ILLUSTRATIVE DEMO RECORDS|TENSOT/i);
 });
