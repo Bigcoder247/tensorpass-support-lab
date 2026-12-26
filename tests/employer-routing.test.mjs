@@ -60,6 +60,6 @@ test('the public site key and one real AI Connect component are configured', () 
 test('README matches the current runtime and avoids retired copy', () => {
   assert.match(readme, /npm start/);
   assert.match(readme, /draft for review/);
-  assert.match(readme, /AI Connect mode uses the visitor's own connected AI account/i);
+  assert.match(readme, /AI Connect mode uses the visitor.{0,3} own connected AI account/i);
   assert.doesNotMatch(readme, /screen-recording route|what we know|what to ask next|when to escalate|illustrative demo records/i);
 });
