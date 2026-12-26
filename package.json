@@ -5,7 +5,6 @@
   "type": "module",
   "description": "A support-operations companion project for reviewing AI Connect setup, evidence, and escalation workflows.",
   "scripts": {
-    "start": "node server.mjs",
     "test": "node --test tests/search-faqs.test.mjs"
   },
   "dependencies": {
