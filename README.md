@@ -6,69 +6,50 @@ Built with AI Connect | MCP tools: search_help_docs, check_wallet_status, create
 
 **Live demo:** https://tensorpass-support-lab.vercel.app
 
-**A support-operations companion built on TensorPass AI Connect.**
+This is an independent support-operations portfolio project. It shows how I turn public product documentation into clear user answers, reproducible bug reports, and useful engineering handoffs.
 
-> **Portfolio note:** This is an independent project, not an official TensorPass product. It uses the public AI Connect SDK pattern, a public MCP endpoint, and visitor-owned AI accounts; it does not claim access to TensorPass internal systems.
+## What the project demonstrates
 
-## What this demonstrates
-
-| What I built | Support duty it proves |
+| Project area | Support skill demonstrated |
 | --- | --- |
-| Evidence-led knowledge base with 15 FAQs | Explain technical products in plain language and cite the source |
-| Support Copilot with local search | Find the right answer quickly without inventing policy |
-| Browser/device status view | Set expectations and distinguish a demo status from live telemetry |
-| Reproduction-first bug reports | Give engineering a clean path from symptom to evidence |
-| Draft escalation workflow | Triage, protect customer data, and hand over useful context |
-| MCP server with three bounded tools | Understand how AI Connect can expose site-owned support operations |
-| Automated search tests | Prove that the core support lookup is repeatable |
+| 15 source-linked FAQs | Explain a technical product in plain language |
+| No-login Support Copilot | Ask clarifying questions, remember context, and give one sensible next step |
+| Browser and device guidance | Check documented compatibility before guessing |
+| Five reproducible bug reports | Capture environment, steps, expected result, actual result, and workaround |
+| Help-center articles | Turn repeated questions into self-service documentation |
+| Monthly insights | Identify documentation gaps and a product-level improvement |
+| MCP endpoint | Expose bounded support tools without inventing data |
 
-## Run the local demo
+## Run locally
 
-The page is deliberately usable without a TensorPass site key or an external AI account. Start a static server from the project folder, then open `index.html` through that server:
+Install dependencies and run the test suite:
 
 ```bash
 npm install
 npm test
-npx serve .
 ```
 
-The browser uses the AI Connect Web Component with `/api/mcp`. The MCP server exposes the support tools from this repository, while the visitor's connected AI account performs the reasoning. A TensorPass site key must be configured in deployment for the visitor-wallet connection to be enabled.
-
-### Deployment setting
-
-Set the Vercel environment variable `TENSORPASS_SITE_KEY` to the public `tpk_...` key for the deployed domain. The root handler injects that value into the Web Component at request time; no provider API key is used or stored.
-
-## MCP server
-
-The project includes a lightweight MCP server using `@modelcontextprotocol/sdk`:
-
-- `search_help_docs` searches the 15 FAQ records and returns source links.
-- `check_wallet_status` reads illustrative browser/device status data and marks it as demo-only.
-- `create_bug_report` creates a local draft incident record; it does not open a GitHub issue or send a message.
-
-Run it over stdio with:
+To run the page and its `/api/mcp` endpoint locally with Vercel’s development server:
 
 ```bash
 npm start
 ```
 
-## Evidence used
+Then open the local URL shown by Vercel. The no-login demo chat is available immediately and uses the repository’s FAQ and MCP tools.
 
-The support design follows the public AI Connect README: the SDK can power chat, an answering search bar, or AI mode; the visitor's AI account is used through AI Wallet; the site can expose its own tools through MCP; and a site key plus a reachable MCP endpoint are important setup boundaries.
+## AI Connect configuration
 
-The onboarding opportunity is grounded in public issues [#869](https://github.com/tensorpass/aiconnect/issues/869), [#1421](https://github.com/tensorpass/aiconnect/issues/1421), and [#1383](https://github.com/tensorpass/aiconnect/issues/1383). The five files in `bug-reports/` are illustrative support drafts inspired by those documented flows, not copies of official reports.
+The repository does not contain a TensorPass site key. The page therefore labels the no-login experience as **Demo mode** and labels the visitor-owned connection as **Optional AI Connect mode**. It does not claim that the visitor’s ChatGPT or Claude connection is live without a real public site key.
 
-## Screen-recording route
+If a real public key is supplied by the project owner, configure it in the deployment according to the current AI Connect documentation before enabling that mode. Never commit a secret or invent a key. The support MCP endpoint is `/api/mcp`.
 
-1. Open the Overview view and point out the evidence banner and the “what I built → what it proves” framing.
-2. Open Copilot, choose “Why does chat fail every question?”, and submit it.
-3. Show the answer sections: what we know, what to ask next, and when to escalate.
-4. Open Knowledge base and search “site key”.
-5. Open Tickets and show the demo-only status label.
-6. Open Insights and explain how public issue evidence becomes a documentation recommendation.
-7. Open “MCP tools” to show the three bounded tool names.
+## MCP tools
 
-## Structure
+- `search_help_docs` returns ranked matches from `data/faqs.json`.
+- `check_wallet_status` returns the documented browser/device guidance from `data/wallet-status.json`; it is reference data, not live telemetry.
+- `create_bug_report` returns a structured **draft for review**. It does not persist a ticket, open a GitHub issue, or send a message.
+
+## Project structure
 
 ```text
 tensorpass-support-lab/
@@ -76,19 +57,20 @@ tensorpass-support-lab/
 ├── index.html
 ├── support-tools.mjs
 ├── package.json
-├── data/                  # demo-only FAQ, status, and ticket records
-├── bug-reports/           # reproducible illustrative report drafts
+├── api/mcp.js
+├── data/                  # FAQ, status, and ticket reference records
+├── bug-reports/           # reproducible support report examples
 ├── help-center/           # customer-facing support articles
-├── monthly-insights.md    # public-evidence support analysis
-└── tests/                 # search and draft-report tests
+├── monthly-insights.md    # support analysis and product request
+└── tests/                 # helper and employer-question regression tests
 ```
 
-## Boundaries I would keep in a real support queue
+## Boundaries
 
-- Never request passwords, recovery words, API keys, or private wallet data.
-- Never call illustrative status data live telemetry.
+- Never request passwords, recovery words, provider API keys, or private wallet data.
+- Never describe reference status data as live telemetry.
 - Never describe a proposed fix as merged or verified.
-- Reproduce against a supported example before escalating.
-- Keep customer evidence useful, minimal, and scrubbed of secrets.
+- Never open an external issue automatically from the draft-report tool.
+- Keep customer evidence minimal and scrubbed of secrets.
 
-This demo is ready for review.
+This project is designed to be easy for an employer to inspect: the UI, docs, tests, and tool behavior all state what is real, what is reference data, and what still requires configuration.

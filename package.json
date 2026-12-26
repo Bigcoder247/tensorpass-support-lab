@@ -5,7 +5,8 @@
   "type": "module",
   "description": "A support-operations companion project for reviewing AI Connect setup, evidence, and escalation workflows.",
   "scripts": {
-    "test": "node --test tests/search-faqs.test.mjs"
+    "start": "node scripts/start.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
@@ -13,6 +14,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vercel/node": "^44.0.0"
+    "@vercel/node": "^44.0.0",
+    "vercel": "^69.10.0"
   }
 }
