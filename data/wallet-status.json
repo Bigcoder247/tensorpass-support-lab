@@ -1,0 +1,11 @@
+{
+  "demoOnly": true,
+  "updatedAt": "2026-12-25",
+  "notice": "Illustrative support-operations data. This is not a live TensorPass status feed.",
+  "statuses": [
+    { "surface": "Chrome / Edge / Brave / Opera", "status": "documented", "signal": "cyan", "note": "AI Wallet extension path is documented in the public README." },
+    { "surface": "Firefox", "status": "documented", "signal": "cyan", "note": "AI Wallet Firefox Add-ons path is documented; this lab does not test the live extension." },
+    { "surface": "iPhone / iPad Safari", "status": "documented", "signal": "cyan", "note": "TensorPass app adds AI Wallet to Safari; use a real device for a live incident." },
+    { "surface": "Android Chrome / Chromium", "status": "documented", "signal": "cyan", "note": "The README describes the Use TensorPass path to the Android app." }
+  ]
+}

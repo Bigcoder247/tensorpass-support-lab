@@ -1,0 +1,107 @@
+[
+  {
+    "id": "faq-01",
+    "question": "What is TensorPass AI Connect?",
+    "answer": "AI Connect is TensorPass's open-source SDK for adding AI chat, an answering search bar, or an AI mode to a website. The visitor's own ChatGPT, Claude, Gemini, Grok, OpenRouter account, API key, or TensorPass plan supplies the model access through AI Wallet.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#what-is-ai-connect"
+  },
+  {
+    "id": "faq-02",
+    "question": "Does the website need its own provider API key?",
+    "answer": "Not for the visitor-answer flow described by AI Connect. The visitor's credential stays in AI Wallet and the site exposes its own data and tools through an MCP server; the site still needs to protect its own server-side resources and should not place private credentials in client code.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#what-ai-connect-is-for"
+  },
+  {
+    "id": "faq-03",
+    "question": "How do I connect ChatGPT?",
+    "answer": "1. Install AI Wallet.\n2. Open AI Wallet.\n3. Click Connect ChatGPT.\n4. Sign in to ChatGPT.\n5. Open a TensorPass site and click Approve when asked.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#try-it-in-one-minute"
+  },
+  {
+    "id": "faq-04",
+    "question": "How do I get a site key?",
+    "answer": "The public README documents three routes: run `npx @tensorpass/aiconnect site-key your-domain`, create it from Your sites in the TensorPass plan, or use the account MCP flow after signing in. A key begins with `tpk_` and is public client configuration.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#the-site-key"
+  },
+  {
+    "id": "faq-05",
+    "question": "Why does my chat fail every question?",
+    "answer": "First confirm that the page has a valid site key and that the `mcp` address points to a reachable MCP server. The README explicitly warns that supplying an MCP address without a working server makes every question fail; then check the browser console and the server response.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#add-it-to-your-site"
+  },
+  {
+    "id": "faq-06",
+    "question": "My AI Wallet will not connect — what should I check?",
+    "answer": "Try these five steps:\n1. Check that you are using Chrome, Firefox, or iPhone with the latest AI Wallet.\n2. Refresh the page and try Connect again.\n3. Check that you are signed in to your AI account, such as ChatGPT or Claude.\n4. Remove and reinstall AI Wallet, then try again.\n5. If it still fails, tell me your browser, device, and wallet version and I will create a bug report.\n\nDo not share your password or recovery words.",
+    "source": "Support runbook based on public setup flow",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#how-ai-connect-works"
+  },
+  {
+    "id": "faq-07",
+    "question": "Which platforms are documented?",
+    "answer": "The repository lists React, Web Components, MCP, and integrations for the OpenAI, Anthropic, and Vercel AI SDKs. It also links quickstarts or integrations for Vue, Next.js, Svelte, WordPress, Shopify, and Claude Code.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#packages"
+  },
+  {
+    "id": "faq-08",
+    "question": "How do I add AI Connect to WordPress?",
+    "answer": "1. Install the AI Connect WordPress plugin, or add the `@tensorpass/aiconnect-elements` script.\n2. Add your site key.\n3. Add the AI Connect chat element to the page.\n4. Check that your MCP endpoint is reachable.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#web-components-quickstart-for-sites-without-react"
+  },
+  {
+    "id": "faq-09",
+    "question": "What is the MCP server responsible for?",
+    "answer": "It exposes the site's own data and tools to the model through the SDK. A support investigation should verify the tool list, request shape, response shape, and server reachability before treating a failed answer as an SDK defect.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#what-ai-connect-is-for"
+  },
+  {
+    "id": "faq-10",
+    "question": "How do I verify the domain key is visible?",
+    "answer": "Publish `tensorpass-key=<key>` at `/.well-known/tensorpass-site.txt` or in the `_tensorpass.<domain>` TXT record. The README suggests checking the file with curl or the TXT record with dig after deployment.",
+    "source": "Public README",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#the-site-key"
+  },
+  {
+    "id": "faq-11",
+    "question": "What evidence belongs in a bug report?",
+    "answer": "Include the affected package or integration, version and commit, exact reproduction steps, expected and actual behaviour, browser/device, whether an AI account was involved, relevant console or server output with secrets removed, and links to related public issues.",
+    "source": "Repository issue-reporting pattern",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect/issues"
+  },
+  {
+    "id": "faq-12",
+    "question": "How do I separate configuration from a product defect?",
+    "answer": "Reproduce from a clean setup, validate the site key and MCP endpoint independently, compare the documented quickstart with the failing setup, and check whether the same behaviour appears in a supported example. Escalate only after the local configuration checks are recorded.",
+    "source": "Support triage guidance",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect#quickstart-with-react"
+  },
+  {
+    "id": "faq-13",
+    "question": "When should I escalate to engineering?",
+    "answer": "Escalate when the failure is reproducible after configuration checks, affects a supported path, includes a minimal reproduction, and has clear user impact. Include a suspected component, severity, evidence, and a safe next step; do not describe an unmerged theory as a fix.",
+    "source": "Support escalation runbook",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md"
+  },
+  {
+    "id": "faq-14",
+    "question": "What did the public issue review reveal?",
+    "answer": "Issue #869 asks for a plain-language start-here guide for non-developers, #1421 asks for a beginner-friendly visitor walkthrough, and #1383 reports first-launch confusion in the iPhone app. These are public reports and proposals, not evidence that the reported problems are resolved.",
+    "source": "Public GitHub issues #869, #1421, #1383",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect/issues/869"
+  },
+  {
+    "id": "faq-15",
+    "question": "Is this Support Lab an official TensorPass tool?",
+    "answer": "No. It is an independent portfolio companion using public AI Connect documentation and clearly labelled demo data. It does not claim TensorPass endorsement, production access, or a fix for any public issue.",
+    "source": "Project boundary",
+    "sourceUrl": "https://github.com/tensorpass/aiconnect"
+  }
+]

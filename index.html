@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TensorPass Support Lab — a demo support operations console for AI Connect." />
+  <title>TensorPass Support Lab / AI Connect</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root { --paper:#f5f1e8; --paper-2:#eee8dc; --ink:#182025; --muted:#687277; --line:#d8d0c2; --panel:#1d2529; --panel-2:#263136; --cyan:#6ee7e3; --amber:#e5af5d; --red:#e38d83; --white:#fbfaf6; --shadow:0 24px 80px rgba(39,35,28,.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .app { min-height:100vh; display:grid; grid-template-columns:226px 1fr; }
+    .rail { background:#20282c; color:#dfe9e6; padding:25px 17px; display:flex; flex-direction:column; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; letter-spacing:-.02em; padding:0 8px 31px; }
+    .mark { width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--cyan); color:var(--cyan); border-radius:50%; font-family:'DM Mono',monospace; font-size:12px; }
+    .eyebrow { font:500 10px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .rail .eyebrow { color:#87979a; padding:0 10px 10px; }
+    .nav { display:grid; gap:5px; }
+    .nav button { border:0; background:transparent; color:#aebbbb; padding:11px 10px; border-radius:6px; text-align:left; display:flex; gap:12px; align-items:center; font-size:14px; }
+    .nav button:hover,.nav button.active { background:#2c383d; color:#fff; }
+    .nav button.active { box-shadow:inset 2px 0 0 var(--cyan); }
+    .nav i { width:17px; color:var(--cyan); font-style:normal; text-align:center; font-family:'DM Mono',monospace; }
+    .rail-bottom { margin-top:auto; border-top:1px solid #384347; padding:18px 8px 0; color:#90a0a1; font-size:12px; line-height:1.6; }
+    .rail-bottom strong { color:#dfe9e6; display:block; font-size:13px; margin-bottom:3px; }
+    main { min-width:0; }
+    .topbar { height:72px; display:flex; justify-content:space-between; align-items:center; padding:0 42px; border-bottom:1px solid var(--line); }
+    .crumb { font:500 12px 'DM Mono',monospace; color:var(--muted); }
+    .crumb b { color:var(--ink); }
+    .top-actions { display:flex; align-items:center; gap:17px; }
+    .demo-pill { display:flex; align-items:center; gap:7px; font:500 11px 'DM Mono',monospace; color:#6f5a36; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 4px rgba(229,175,93,.16); }
+    .github { color:var(--ink); text-decoration:none; font-size:13px; border-bottom:1px solid var(--ink); }
+    .workspace { padding:34px 42px 48px; max-width:1440px; }
+    .hero { display:flex; justify-content:space-between; gap:25px; align-items:end; margin-bottom:24px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font:700 clamp(34px,4vw,54px)/1.02 'Space Grotesk',system-ui,sans-serif; letter-spacing:-.055em; max-width:650px; margin-bottom:13px; }
+    .lede { color:var(--muted); max-width:610px; line-height:1.55; margin-bottom:0; font-size:15px; }
+    .hero-note { width:240px; border-left:2px solid var(--amber); padding:4px 0 4px 15px; color:#65573e; font-size:12px; line-height:1.5; }
+    .evidence { background:#eee5d4; border:1px solid #e5d6be; padding:12px 14px; display:flex; gap:12px; align-items:flex-start; margin-bottom:22px; font-size:12px; color:#645331; }
+    .evidence strong { display:block; color:#3b3427; font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:2px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(285px,.72fr); gap:18px; align-items:start; }
+    .panel { border:1px solid var(--line); background:rgba(255,255,255,.33); box-shadow:var(--shadow); }
+    .copilot { background:var(--panel); color:#eff7f4; border-color:var(--panel); }
+    .panel-head { padding:17px 19px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    .copilot .panel-head { border-color:#354147; }
+    .panel-title { font:600 14px 'Space Grotesk',sans-serif; }
+    .panel-meta { font:500 10px 'DM Mono',monospace; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+    .copilot .panel-meta { color:#96adae; }
+    .suggestions { display:flex; gap:7px; flex-wrap:wrap; padding:15px 19px 0; }
+    .suggestion { border:1px solid #4a5b5f; background:transparent; color:#b9cdca; border-radius:4px; padding:7px 9px; font-size:11px; }
+    .suggestion:hover { border-color:var(--cyan); color:#fff; }
+    .answer { padding:20px 19px 22px; min-height:280px; }
+    .answer-kicker { font:500 10px 'DM Mono',monospace; color:var(--cyan); text-transform:uppercase; letter-spacing:.1em; margin-bottom:9px; }
+    .answer h3 { font:600 22px/1.2 'Space Grotesk',sans-serif; margin-bottom:17px; letter-spacing:-.03em; }
+    .answer-block { border-left:1px solid #4d6668; padding:0 0 0 13px; margin:0 0 16px; }
+    .answer-block strong { display:block; color:#a4bfbc; font:500 10px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+    .answer-block p { color:#d3dfdc; font-size:13px; line-height:1.55; margin:0; }
+    .answer-empty { color:#8fa2a2; font-size:14px; line-height:1.55; padding-top:33px; max-width:420px; }
+    .composer { padding:14px 19px 18px; border-top:1px solid #354147; }
+    .composer form { display:flex; gap:8px; }
+    .composer input { flex:1; min-width:0; background:#12191c; border:1px solid #405054; color:#fff; padding:11px 12px; outline:none; border-radius:3px; font-size:13px; }
+    .composer input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(110,231,227,.12); }
+    .primary { background:var(--cyan); border:0; color:#122022; padding:0 15px; border-radius:3px; font-weight:700; font-size:12px; }
+    .context { display:grid; gap:18px; }
+    .context .panel { box-shadow:none; }
+    .case { padding:18px; }
+    .case h3 { font:600 21px 'Space Grotesk',sans-serif; letter-spacing:-.035em; margin:7px 0 18px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+    .stat { padding:13px 0; border-bottom:1px solid var(--line); }
+    .stat:nth-child(odd) { padding-right:10px; border-right:1px solid var(--line); }
+    .stat:nth-child(even) { padding-left:13px; }
+    .stat label { display:block; color:var(--muted); font:500 10px 'DM Mono',monospace; text-transform:uppercase; margin-bottom:5px; }
+    .stat b { font-size:13px; }
+    .severity { color:#a05249; }
+    .timeline { padding:18px; }
+    .timeline h3 { font:600 15px 'Space Grotesk',sans-serif; margin-bottom:15px; }
+    .step { display:grid; grid-template-columns:12px 1fr; gap:10px; position:relative; padding-bottom:16px; }
+    .step:last-child { padding-bottom:0; }
+    .step:not(:last-child):after { content:''; position:absolute; left:5px; top:13px; bottom:2px; width:1px; background:var(--line); }
+    .step-dot { width:11px; height:11px; border:2px solid var(--cyan); border-radius:50%; background:var(--paper); z-index:1; }
+    .step h4 { font-size:12px; margin:0 0 2px; }
+    .step p { color:var(--muted); font-size:11px; margin:0; line-height:1.4; }
+    .tools { margin-top:18px; background:#e9e3d7; border:1px solid var(--line); padding:15px 18px; display:none; }
+    .tools.open { display:block; }
+    .tools h3 { font:600 14px 'Space Grotesk',sans-serif; margin-bottom:10px; }
+    .tool-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line); font-size:12px; }
+    .tool-row code { font-family:'DM Mono',monospace; color:#286765; }
+    .tool-row span { color:var(--muted); text-align:right; }
+    .subview { display:none; }
+    .subview.active { display:block; }
+    .subview .panel { box-shadow:none; padding:20px; }
+    .list { display:grid; gap:9px; }
+    .list-item { padding:14px; border:1px solid var(--line); background:rgba(255,255,255,.35); }
+    .list-item strong { display:block; font-size:14px; margin-bottom:5px; }
+    .list-item p { font-size:12px; color:var(--muted); line-height:1.5; margin:0; }
+    .badge { display:inline-block; margin-top:9px; padding:4px 6px; background:#e8e1d6; color:#705c37; font:500 9px 'DM Mono',monospace; text-transform:uppercase; }
+    .article { color:var(--muted); line-height:1.65; font-size:14px; max-width:760px; }
+    .article h2 { color:var(--ink); font:600 23px 'Space Grotesk',sans-serif; }
+    .article h3 { color:var(--ink); font-size:15px; margin-top:24px; }
+    .article li { margin:8px 0; }
+    .footer { color:var(--muted); font:500 10px/1.5 'DM Mono',monospace; margin-top:22px; max-width:850px; }
+    @media (max-width:900px) { .app { grid-template-columns:1fr; } .rail { padding:14px 15px; } .brand { padding:0 3px 12px; } .rail .eyebrow,.rail-bottom { display:none; } .nav { grid-template-columns:repeat(5,1fr); } .nav button { justify-content:center; padding:9px 4px; font-size:11px; gap:5px; text-align:center; } .nav i { display:none; } .topbar { padding:0 20px; } .workspace { padding:26px 20px 38px; } .hero { display:block; } .hero-note { margin-top:17px; } .grid { grid-template-columns:1fr; } }
+    @media (max-width:560px) { .topbar { height:62px; } .github { display:none; } .workspace { padding:22px 14px; } .nav button { font-size:10px; } h1 { font-size:36px; } .composer form { display:grid; grid-template-columns:1fr auto; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand"><span class="mark">TP</span><span>TensorPass Support Lab</span></div>
+      <div class="eyebrow">Operator console</div>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="active" data-view="overview"><i>01</i>Overview</button>
+        <button data-view="copilot"><i>02</i>Copilot</button>
+        <button data-view="knowledge"><i>03</i>Knowledge base</button>
+        <button data-view="tickets"><i>04</i>Tickets</button>
+        <button data-view="insights"><i>05</i>Insights</button>
+      </nav>
+      <div class="rail-bottom"><strong>AI Connect / public evidence</strong>Independent portfolio project. Demo records are labelled and never treated as live telemetry.</div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb"><b>TensorPass Support Lab</b> / AI Connect</div><div class="top-actions"><span class="demo-pill"><span class="dot"></span>LOCAL DEMO</span><a class="github" href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noreferrer">View source evidence ↗</a></div></header>
+      <section class="workspace">
+        <div id="overview" class="subview active">
+          <div class="hero"><div><div class="eyebrow">Support operations / evidence first</div><h1>Make the next reply useful.</h1><p class="lede">A small support room for AI Connect: find the documented answer, capture the missing evidence, and hand engineering a case they can actually reproduce.</p></div><div class="hero-note">Built around the public README and issue evidence. No production access. No invented fixes.</div></div>
+          <div class="evidence"><div>◒</div><div><strong>Evidence boundary</strong>Public AI Connect docs and GitHub issues are cited in the knowledge base. Browser/device status and tickets shown here are illustrative demo records.</div></div>
+          <div class="grid"><section class="panel copilot" id="copilotPanel"><div class="panel-head"><span class="panel-title">Support Copilot</span><span class="panel-meta">local tools / ready</span></div><div class="suggestions"><button class="suggestion">Why does chat fail every question?</button><button class="suggestion">How do I use a site key?</button><button class="suggestion">What should I include in a bug report?</button></div><div class="answer" id="answer"><div class="answer-empty">Ask a support question to search the local knowledge base. The answer is written as a handoff, not a chatbot monologue.</div></div><div class="composer"><form id="askForm"><input id="question" aria-label="Support question" placeholder="Ask about setup, connection, MCP, or escalation…" /><button class="primary" type="submit">Search</button></form></div></section><aside class="context"><section class="panel case"><div class="eyebrow">Case context / demo</div><h3>Connection path</h3><div class="stats"><div class="stat"><label>Priority</label><b class="severity">P2 / investigate</b></div><div class="stat"><label>Readiness</label><b>Evidence needed</b></div><div class="stat"><label>Surface</label><b>Browser + MCP</b></div><div class="stat"><label>Data mode</label><b>Illustrative</b></div></div></section><section class="panel timeline"><h3>Support handoff</h3><div class="step"><span class="step-dot"></span><div><h4>Intake</h4><p>Capture the symptom without credentials.</p></div></div><div class="step"><span class="step-dot"></span><div><h4>Reproduction</h4><p>Compare the documented path in a clean setup.</p></div></div><div class="step"><span class="step-dot"></span><div><h4>Evidence</h4><p>Attach versions, steps, output, and impact.</p></div></div><div class="step"><span class="step-dot"></span><div><h4>Escalation</h4><p>Send engineering a bounded, reproducible case.</p></div></div></section></aside></div>
+          <div class="tools" id="tools"><h3>MCP tool boundary</h3><div class="tool-row"><code>search_help_docs</code><span>rank local FAQs + sources</span></div><div class="tool-row"><code>check_wallet_status</code><span>read demo browser/device status</span></div><div class="tool-row"><code>create_bug_report</code><span>create an unsubmitted draft</span></div></div>
+          <button id="toggleTools" style="margin-top:14px;background:none;border:0;padding:0;color:#3d7776;font:500 11px 'DM Mono',monospace">+ Open MCP tools</button>
+          <div class="footer">This page demonstrates a support workflow around public AI Connect facts. The optional live AI Connect integration path would require a site key and a deployed MCP endpoint; this local pass intentionally uses no external secrets.</div>
+        </div>
+        <div id="copilot" class="subview"><div class="hero"><div><div class="eyebrow">Copilot / local first pass</div><h1>Search before you speculate.</h1><p class="lede">The same support handoff is available here as a focused workspace.</p></div></div><div class="panel copilot"><div class="panel-head"><span class="panel-title">Support Copilot</span><span class="panel-meta">local tools / ready</span></div><div class="suggestions"><button class="suggestion">Why does chat fail every question?</button><button class="suggestion">How do I use a site key?</button><button class="suggestion">What should I include in a bug report?</button></div><div class="answer" id="answer2"><div class="answer-empty">Ask a question below.</div></div><div class="composer"><form id="askForm2"><input id="question2" aria-label="Support question" placeholder="Ask a support question…" /><button class="primary" type="submit">Search</button></form></div></div></div>
+        <div id="knowledge" class="subview"><div class="hero"><div><div class="eyebrow">Knowledge base / 15 entries</div><h1>Answers with a paper trail.</h1><p class="lede">Every answer points to public documentation, a support runbook, or a clearly stated project boundary.</p></div></div><div class="panel"><div class="panel-head"><span class="panel-title">Knowledge base</span><span class="panel-meta">15 FAQs / source-linked</span></div><div class="list" id="faqList"><div class="list-item"><strong>Loading local FAQ records…</strong></div></div></div></div>
+        <div id="tickets" class="subview"><div class="hero"><div><div class="eyebrow">Tickets / triage queue</div><h1>Make the handoff clean.</h1><p class="lede">These records show how a support specialist can protect the user, preserve evidence, and set an honest escalation boundary.</p></div></div><div class="panel"><div class="panel-head"><span class="panel-title">Demo queue</span><span class="panel-meta">not live TensorPass data</span></div><div class="list" id="ticketList"></div></div></div>
+        <div id="insights" class="subview"><div class="hero"><div><div class="eyebrow">Insights / public issue review</div><h1>Turn patterns into better docs.</h1><p class="lede">A support queue is also product evidence. The first useful output is often a clearer start here—not a guess at a fix.</p></div></div><div class="panel article"><h2>What the public record suggests</h2><p>Issue <a href="https://github.com/tensorpass/aiconnect/issues/869" target="_blank" rel="noreferrer">#869</a> asks for a plain-language guide for non-developers. Issue <a href="https://github.com/tensorpass/aiconnect/issues/1421" target="_blank" rel="noreferrer">#1421</a> asks for a beginner visitor walkthrough. Issue <a href="https://github.com/tensorpass/aiconnect/issues/1383" target="_blank" rel="noreferrer">#1383</a> describes first-launch confusion in the iPhone app.</p><h3>Product-team request</h3><p>Add a short “What happens next?” path that explains the wallet, sign-in, approval, and what to collect when the MCP request fails. This is a proposal based on public evidence, not a claim about TensorPass’s internal priorities.</p><span class="badge">public evidence / proposal only</span></div></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const state = { faqs: [], tickets: [] };
+    const esc = (value) => String(value).replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+    async function loadData() { [state.faqs, state.tickets] = await Promise.all([fetch('data/faqs.json').then(r=>r.json()), fetch('data/tickets.json').then(r=>r.json())]); renderFaqs(); renderTickets(); }
+    const SUPPORT_BOUNDARY = 'Answer only from the help docs tool. If you cannot find it, say you do not know.';
+    function search(query) { const normalized=query.trim().toLowerCase(); const words=normalized.split(/\s+/).filter(Boolean); return state.faqs.map((doc)=>{ const q=doc.question.toLowerCase(); const a=doc.answer.toLowerCase(); const s=doc.source.toLowerCase(); const score=words.reduce((n,w)=>n+(q.includes(w)?4:0)+(a.includes(w)?1:0)+(s.includes(w)?.25:0),0)+(q.includes(normalized)?5:0)+(a.includes(normalized)?2:0); return {doc,score}; }).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,3); }
+    const formatAnswer = (value) => esc(value).replace(/\n/g, '<br>');
+    function answerInto(el, query) { const matches = search(query); if (!matches.length) { el.innerHTML=`<div class="answer-kicker">No matching evidence</div><h3>I do not know from the help docs.</h3><div class="answer-block"><strong>Boundary</strong><p>${SUPPORT_BOUNDARY}</p></div>`; return; } const top=matches[0].doc; const source=top.source||'Support Lab help docs'; el.innerHTML=`<div class="answer-kicker">Support handoff / ${esc(source)}</div><h3>${esc(top.question)}</h3><div class="answer-block"><strong>What we know</strong><p>${formatAnswer(top.answer)}</p></div><div class="answer-block"><strong>What to ask next</strong><p>Capture the browser or device, exact step, version, and any console/server message with secrets removed. Then compare the documented path in a clean setup.</p></div><div class="answer-block"><strong>When to escalate</strong><p>Escalate when the failure is reproducible on a supported path and the evidence is complete. This answer is based on ${esc(source)}.</p></div>`; }
+    function wireForm(formId,inputId,answerId){ document.getElementById(formId)?.addEventListener('submit',(e)=>{e.preventDefault(); answerInto(document.getElementById(answerId),document.getElementById(inputId).value);}); }
+    function renderFaqs(){document.getElementById('faqList').innerHTML=state.faqs.map(f=>`<div class="list-item"><strong>${esc(f.question)}</strong><p>${esc(f.answer)}</p><span class="badge">${esc(f.source)}</span></div>`).join('');}
+    function renderTickets(){document.getElementById('ticketList').innerHTML=state.tickets.map(t=>`<div class="list-item"><strong>${esc(t.id)} · ${esc(t.title)}</strong><p>${esc(t.evidence)}</p><span class="badge">${esc(t.priority)} · ${esc(t.status)} · demo only</span></div>`).join('');}
+    document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));document.getElementById(btn.dataset.view).classList.add('active');}));
+    document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{const input=document.getElementById(btn.closest('.subview').id==='copilot'?'question2':'question');input.value=btn.textContent; answerInto(document.getElementById(btn.closest('.subview').id==='copilot'?'answer2':'answer'),btn.textContent);}));
+    document.getElementById('toggleTools').addEventListener('click',()=>{document.getElementById('tools').classList.toggle('open');document.getElementById('toggleTools').textContent=document.getElementById('tools').classList.contains('open')?'− Close MCP tools':'+ Open MCP tools';});
+    wireForm('askForm','question','answer'); wireForm('askForm2','question2','answer2'); loadData();
+  </script>
+</body>
+</html>

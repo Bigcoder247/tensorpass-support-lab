@@ -1,0 +1,5 @@
+[
+  { "id": "SUP-104", "title": "Visitor cannot connect in Firefox", "priority": "P2", "category": "connection", "status": "needs-reproduction", "evidence": "Browser and extension path recorded; no credentials requested.", "demoOnly": true },
+  { "id": "SUP-105", "title": "WordPress chat is visible but answers fail", "priority": "P1", "category": "mcp", "status": "ready-to-escalate", "evidence": "Page loads; MCP endpoint response is the next check.", "demoOnly": true },
+  { "id": "SUP-106", "title": "First-time iPhone visitor is unsure where to connect", "priority": "P3", "category": "onboarding", "status": "knowledge-gap", "evidence": "Maps to public issue #1383; not claimed as resolved.", "demoOnly": true }
+]
