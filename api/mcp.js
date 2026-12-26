@@ -1,4 +1,4 @@
-import { checkWalletStatus, createBugReport, searchHelpDocs } from '../server.mjs';
+import { checkWalletStatus, createBugReport, searchHelpDocs } from '../support-tools.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

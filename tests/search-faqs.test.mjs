@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { searchHelpDocs, createBugReport } from '../server.mjs';
+import { searchHelpDocs, createBugReport } from '../support-tools.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docs = JSON.parse(await fs.readFile(path.join(root, 'data', 'faqs.json'), 'utf8'));
@@ -19,7 +19,7 @@ test('search returns a plain-language onboarding result', () => {
 });
 
 test('wallet status returns all four documented surfaces', async () => {
-  const statuses = await import('../server.mjs').then(({ checkWalletStatus }) => checkWalletStatus('all', {
+  const statuses = await import('../support-tools.mjs').then(({ checkWalletStatus }) => checkWalletStatus('all', {
     statuses: [{ surface: 'Chrome' }, { surface: 'Firefox' }, { surface: 'iPhone' }, { surface: 'Android' }],
   }));
   assert.equal(statuses.length, 4);

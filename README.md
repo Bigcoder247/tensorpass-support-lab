@@ -74,7 +74,7 @@ The onboarding opportunity is grounded in public issues [#869](https://github.co
 tensorpass-support-lab/
 ├── README.md
 ├── index.html
-├── server.mjs
+├── support-tools.mjs
 ├── package.json
 ├── data/                  # demo-only FAQ, status, and ticket records
 ├── bug-reports/           # reproducible illustrative report drafts
