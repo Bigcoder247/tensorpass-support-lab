@@ -151,8 +151,8 @@
     .chat-turn { margin:0 0 24px; }
     .chat-turn.user { padding-left:12%; }
     .chat-turn.user .chat-bubble { max-width:650px; padding:11px 15px; background:#D9EFFF; color:#111827; border-radius:16px 16px 4px 16px; box-shadow:0 3px 12px rgba(15,23,42,.05); }
-    .chat-turn.assistant { grid-template-columns:30px minmax(0,650px); justify-content:center; }
-    .chat-turn.assistant .chat-bubble { max-width:650px; padding:22px 24px; background:#0F172A; color:#fff; border-radius:16px; box-shadow:0 14px 30px rgba(15,23,42,.18); font-size:17px; line-height:1.6; }
+    .chat-turn.assistant { grid-template-columns:30px minmax(0,1fr); justify-content:center; }
+    .chat-turn.assistant .chat-bubble { width:100%; max-width:650px; padding:22px 24px; background:#0F172A; color:#fff; border-radius:16px; box-shadow:0 14px 30px rgba(15,23,42,.18); font-size:17px; line-height:1.6; }
     .chat-turn.assistant .chat-avatar { background:#D9EFFF; color:#0F172A; }
     .chat-turn.assistant .chat-bubble p, .chat-turn.assistant .chat-bubble .answer-block p { color:#fff; font-size:17px; line-height:1.6; margin:0 0 14px; }
     .chat-turn.assistant .chat-bubble p:last-child { margin-bottom:0; }
@@ -169,6 +169,7 @@
     .composer { border-top:1px solid #d5d9df; }
     .composer input { background:#fff; color:#111827; border-color:#cbd5e1; }
     .upload-button, .voice-button { background:#0F172A; }
+    @media (max-width:900px) { .composer form { display:flex; flex-wrap:wrap; } .composer input { flex:1 1 220px; min-width:180px; } .voice-status { min-width:0; flex:0 0 auto; } }
     aiconnect-chat { display:block; min-height:440px; margin-top:18px; }
     .legacy-chat-controls { display:block; }
     .demo-cta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 19px 4px; padding:14px 16px; background:#fff; border:1px solid #cbd5e1; border-radius:12px; box-shadow:0 5px 16px rgba(15,23,42,.06); }
