@@ -10,5 +10,8 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vercel/node": "^44.0.0"
   }
 }
