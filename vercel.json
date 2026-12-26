@@ -1,8 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "data/*.json", "use": "@vercel/static" },
-    { "src": "api/mcp.mjs", "use": "@vercel/node" }
-  ]
+  "functions": {
+    "api/mcp.mjs": { "runtime": "nodejs20.x" }
+  }
 }
