@@ -34,6 +34,10 @@ npx serve .
 
 The browser uses the AI Connect Web Component with `/api/mcp`. The MCP server exposes the support tools from this repository, while the visitor's connected AI account performs the reasoning. A TensorPass site key must be configured in deployment for the visitor-wallet connection to be enabled.
 
+### Deployment setting
+
+Set the Vercel environment variable `TENSORPASS_SITE_KEY` to the public `tpk_...` key for the deployed domain. The root handler injects that value into the Web Component at request time; no provider API key is used or stored.
+
 ## MCP server
 
 The project includes a lightweight MCP server using `@modelcontextprotocol/sdk`:

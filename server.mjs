@@ -84,7 +84,11 @@ export default async function handler(req, res) {
   const file = requestPath === '/' ? 'index.html' : requestPath.replace(/^\//, '');
   const allowed = file === 'index.html' || /^data\/(faqs|tickets|wallet-status)\.json$/.test(file);
   if (!allowed) { res.statusCode = 404; res.end('Not Found'); return; }
-  const content = await fs.readFile(path.join(ROOT, file));
+  let content = await fs.readFile(path.join(ROOT, file), file === 'index.html' ? 'utf8' : undefined);
+  if (file === 'index.html') {
+    const siteKey = process.env.TENSORPASS_SITE_KEY || '';
+    content = content.replaceAll('__TENSORPASS_SITE_KEY__', siteKey).replaceAll('aiconnect-chat variant="inline" ', `aiconnect-chat variant="inline" site-key="${siteKey}" `);
+  }
   res.statusCode = 200;
   res.setHeader('Content-Type', file.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');
   res.end(content);
