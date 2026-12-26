@@ -311,8 +311,20 @@
       return text ? JSON.parse(text) : payload.result;
     }
     function isSmallTalk(query) { return /^(hi|hello|hey|heyy|yo|what's up|whats up|good morning|good afternoon|good evening|good day|how are you|how far|thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalize(query)); }
+    function isProductQuestion(query) { return /tensorpass|wallet|ai connect|aiconnect|chatgpt|claude|wordpress|site key|mcp|connect|browser|firefox|chrome|brave|iphone|android/.test(normalize(query)); }
+    function classifyIntent(query) {
+      const normalized=normalize(query);
+      if (isSmallTalk(query)) return 'small-talk';
+      if (/i\s*(don't|dont)\s*need\s*help|i\s*want\s*you|i\s*love\s*you|who\s*are\s*you|meaning\s*of\s*life|tell\s*me\s*a\s*joke/.test(normalized)) return 'personal';
+      if (isUnclearMessage(query)) return 'unclear';
+      if (isProductQuestion(query) || (conversationFacts.lastIntent==='wallet-connect' && /^(no|nope|nah|still no|i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized))) return 'product';
+      return 'unsupported';
+    }
+    function scopeReply() { return `<div class="answer-block"><p class="answer-lead">I’m here to help with TensorPass, AI Wallet, or AI Connect.</p><p>What’s going wrong?</p></div>`; }
+    function unsupportedReply() { return `<div class="answer-block"><p>Sorry, I can't help with that one — I only help with TensorPass, AI Wallet, and AI Connect.</p><p>I can help you with:</p><ul><li>My AI Wallet will not connect</li><li>How do I connect ChatGPT?</li><li>How do I add AI Connect to WordPress?</li></ul><p>Which one are you stuck on?</p></div>`; }
     async function collectSupportContext(query) {
-      if (isSmallTalk(query)) return { docs:null, wallet:null };
+      const intent=classifyIntent(query);
+      if (intent!=='product') return { intent, docs:null, wallet:null };
       const recentTurns = memory.slice(-5).map(turn=>`${turn.role}: ${turn.text}`).join('\n');
       const contextQuery = [query, conversationFacts.browser && `Browser: ${conversationFacts.browser}`, conversationFacts.device && `Device: ${conversationFacts.device}`, recentTurns && `Recent turns:\n${recentTurns}`].filter(Boolean).join('\n');
       const docs = await callMcpTool('search_help_docs', { query:contextQuery });
@@ -333,7 +345,8 @@
       if (lower.includes('wordpress')) return `<p class="answer-lead">Let's get AI Connect onto your WordPress site.</p><p class="answer-step"><strong>Install the plugin or add the @tensorpass/aiconnect-elements script.</strong></p><p>Add your site key and chat element, then check that the MCP endpoint is reachable.</p>`;
       if (lower.includes('wallet') || lower.includes('connect')) return `<p class="answer-lead">Let's take this one step at a time.</p><p class="answer-step"><strong>Refresh the page and click Connect again.</strong></p><p>Tell me what you see after that.</p>`;
       const clean = String(doc.answer).replace(/\n\d+\.\s*/g, ' ').replace(/\s+/g, ' ').trim();
-      return `<p class="answer-lead">Let's take this one step at a time.</p><p>${esc(clean)}</p><p>Tell me what you see after that step.</p>`;
+      const concise = /all steps|every step|full steps|list all|step by step|complete instructions|5 steps|five steps|what are the steps|how do i/.test(lower) ? clean : clean.split(/(?<=[.!?])\s+/)[0];
+      return `<p class="answer-lead">Let's take this one step at a time.</p><p>${esc(concise)}</p><p>Tell me what you see after that step.</p>`;
     }
     function intentReply(query, supportContext={}) {
       const normalized=normalize(query);
@@ -355,7 +368,11 @@
       return '';
     }
     async function buildAnswer(query, supportContext={}) {
-      if (isSmallTalk(query)) return intentReply(query, supportContext);
+      const intent=supportContext.intent || classifyIntent(query);
+      if (intent==='small-talk') return intentReply(query, supportContext);
+      if (intent==='personal') return scopeReply();
+      if (intent==='unsupported') return unsupportedReply();
+      if (intent==='unclear') return `<div class="answer-block"><p class="answer-lead">I want to make sure I give you the right fix.</p><p>Which browser are you using — Chrome, Firefox, Brave, or Safari?</p></div>`;
       if (supportContext.toolError || !Array.isArray(supportContext.docs?.results)) return `<div class="answer-block"><p class="answer-lead">I couldn't reach the support notes just now.</p><p>I don't want to guess at a wallet or browser fix without checking them.</p><p>Try again in a moment, and I'll check the support notes before answering.</p></div>`;
       const toolDocs = supportContext.docs.results;
       const special=intentReply(query, supportContext); if (special && toolDocs.length) return special;
