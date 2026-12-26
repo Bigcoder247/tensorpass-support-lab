@@ -82,3 +82,5 @@ tensorpass-support-lab/
 - Never describe a proposed fix as merged or verified.
 - Reproduce against a supported example before escalating.
 - Keep customer evidence useful, minimal, and scrubbed of secrets.
+
+This demo is ready for review.
