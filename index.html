@@ -190,6 +190,10 @@
     #overview .panel-head { padding:12px 16px; }
     .rail-bottom { max-width:190px; }
     .rail .eyebrow, .demo-pill, .panel-meta, .demo-cta { display:none; }
+    .demo-cta { display:flex; margin:6px 16px 0; padding:0; border:0; background:transparent; box-shadow:none; }
+    .demo-cta strong, .demo-cta span { display:none; }
+    .demo-cta button { padding:8px 11px; font-size:11px; }
+    #overview .demo-cta { display:flex; }
     @media (max-width:900px) {
       html, body { width:100%; max-width:100%; overflow-x:hidden; }
       .app, main, .workspace, .subview, .grid, .panel, .chat-history, .composer, .composer form { min-width:0; max-width:100%; }
@@ -226,6 +230,14 @@
       .voice-button { width:38px; }
       .composer input { flex:1 1 130px; min-width:0; width:0; }
       .primary { padding:0 11px; }
+    }
+    @media (max-width:560px) {
+      #overview .chat-history { min-height:0; max-height:270px; overflow-y:visible; }
+      .composer form { display:grid; grid-template-columns:40px 40px minmax(0,1fr) 64px; align-items:stretch; gap:6px; }
+      .composer form .voice-status { display:none; }
+      .composer form .upload-button, .composer form .voice-button, .composer form .primary, .composer form input { min-height:40px; height:40px; }
+      .composer form input { grid-column:3; width:auto; min-width:0; flex:none; }
+      .composer form .primary { grid-column:4; min-width:64px; }
     }
     @media (max-width:900px) { .app { grid-template-columns:1fr; } .rail { padding:14px 15px; } .brand { padding:0 3px 12px; } .rail .eyebrow,.rail-bottom { display:none; } .nav { grid-template-columns:repeat(5,1fr); } .nav button { justify-content:center; padding:9px 4px; font-size:11px; gap:5px; text-align:center; } .nav i { display:none; } .topbar { padding:0 20px; } .workspace { padding:26px 20px 38px; } .hero { display:block; } .hero-note { margin-top:17px; } .grid { grid-template-columns:1fr; } }
     @media (max-width:560px) { .topbar { height:62px; } .github { display:none; } .workspace { padding:22px 14px; } .nav button { font-size:10px; } h1 { font-size:36px; } .composer form { display:grid; grid-template-columns:1fr auto; } .support-links { grid-template-columns:1fr; } }
@@ -274,12 +286,20 @@
       const lower=normalize(query);
       if (/\bchrome\b/.test(lower)) conversationFacts.browser='Chrome';
       if (/\bfirefox\b/.test(lower)) conversationFacts.browser='Firefox';
+      if (/\bbrave\b/.test(lower)) conversationFacts.browser='Brave';
+      if (/\bedge\b/.test(lower)) conversationFacts.browser='Edge';
+      if (/\bopera\b/.test(lower)) conversationFacts.browser='Opera';
       if (/\biphone\b|\bios\b/.test(lower)) conversationFacts.device='iPhone';
+      if (/\bandroid\b/.test(lower)) conversationFacts.device='Android';
       if (/wallet|connect|cant connect|can't connect|no work|not working|fail/.test(lower)) conversationFacts.lastIntent='wallet-connect';
       conversationFacts.lastQuestion=query;
       if (/^(no|nope|nah|still no|it no work|not working|still fails)$/.test(lower)) conversationFacts.lastFix=Math.max(conversationFacts.lastFix,1);
     }
     function previousUserText() { for (let i=memory.length-1;i>=0;i-=1) if(memory[i].role==='user') return memory[i].text; return ''; }
+    const starterQuestion = 'I am using Brave browser';
+    const starterAnswer = 'Got it - Brave. Since Brave is Chromium like Chrome, let\'s do the Chrome fix... Try refresh and Connect again. What do you see now?';
+    recordFacts(starterQuestion);
+    memory.push({role:'user',text:starterQuestion},{role:'assistant',text:starterAnswer});
     async function callMcpTool(name, args) {
       const response = await fetch('/api/mcp', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ jsonrpc:'2.0', id:`demo-${Date.now()}-${name}`, method:'tools/call', params:{ name, arguments:args } }) });
       if (!response.ok) throw new Error(`MCP ${name} failed with ${response.status}`);
@@ -299,6 +319,7 @@
       const wallet = needsWallet ? await callMcpTool('check_wallet_status', { surface: conversationFacts.browser || conversationFacts.device || 'all' }) : null;
       return { docs, wallet };
     }
+    function walletSurfaceFromContext(supportContext, surfacePattern) { return Array.isArray(supportContext.wallet?.result) ? supportContext.wallet.result.find(item=>surfacePattern.test(item.surface)) : null; }
     function humanAnswer(doc, query) {
       const lower=normalize(query);
       const retrying=/i tried that|it didn't work|it did not work|still not working|still fails|^no$|^nope$/.test(lower);
@@ -321,6 +342,7 @@
       if (normalized==='how far') return `<div class="answer-block"><p>Hey! What are we fixing today?</p></div>`;
       if (/^(thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalized)) return `<div class="answer-block"><p>Glad it worked! Anything else you need help with?</p></div>`;
       if (/^(i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized)) return `<div class="answer-block"><p>Okay, thanks for trying that. Since that didn't work, let's try the next fix. Tell me what you see now — a blank screen or an error?</p></div>`;
+      if (normalized.includes('brave') && conversationFacts.lastIntent==='wallet-connect') { const status=walletSurfaceFromContext(supportContext,/brave/i); const surface=status?.surface||'Brave'; return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Brave — that is covered by the documented wallet path.</p><p class="answer-step"><strong>${status?.status==='documented'?'Refresh the page and click Connect again.':'Refresh the page and click Connect again, then tell me what you see.'}</strong></p><p>${surface} is the browser status I checked. What do you see now?</p></div>`; }
       if (normalized==='chrome' && conversationFacts.lastIntent==='wallet-connect') { const status=Array.isArray(supportContext.wallet?.result)&&supportContext.wallet.result.some(item=>/chrome|brave|edge/i.test(item.surface)); return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Chrome — perfect, let's do the Chrome fix.</p><p class="answer-step"><strong>${status?'Refresh the page and click Connect again.':'Refresh the page and click Connect again, then tell me what you see.'}</strong></p><p>Did it work?</p></div>`; }
       if (normalized==='firefox' && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Firefox — let's try the Firefox fix.</p><p class="answer-step"><strong>Refresh the page and click Connect again.</strong></p><p>Tell me what you see after that.</p></div>`;
       if (/^(no|nope|nah|still no)$/.test(normalized) && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Okay, since that didn't work, let's try the next one.</p><p class="answer-step"><strong>Check you are signed into ChatGPT, then try again.</strong></p><p>What do you see now?</p></div>`;
@@ -348,12 +370,13 @@
     function wireVoice(buttonId,inputId,formId,historyId,statusId){ const button=document.getElementById(buttonId), input=document.getElementById(inputId), form=document.getElementById(formId), history=document.getElementById(historyId), status=document.getElementById(statusId); if(!button) return; let recording=false, stopRequested=false, heardText='', recognition=null, timer=null, seconds=0, fallbackShown=false; const setStatus=(text)=>{ if(status) status.textContent=text; }; const showFallback=()=>{ if(fallbackShown) return; fallbackShown=true; addTurn(history,"assistant","Sorry, I couldn't hear that clearly. Can you type it?"); }; const finish=()=>{ if(!recording && stopRequested){ button.classList.remove('recording'); button.textContent='🎤'; setStatus(''); if(heardText){ input.value=heardText; } else showFallback(); stopRequested=false; } }; button.addEventListener('click',()=>{ if(!recording){ recording=true; stopRequested=false; fallbackShown=false; heardText=''; seconds=0; button.classList.add('recording'); button.textContent='⏹'; setStatus('Listening... Click mic again to stop · 0:00'); const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition; if(Recognition){ recognition=new Recognition(); recognition.lang='en-US'; recognition.interimResults=false; recognition.maxAlternatives=1; recognition.onresult=(event)=>{ heardText=event.results?.[0]?.[0]?.transcript?.trim()||''; }; recognition.onerror=()=>{ heardText=''; }; recognition.onend=()=>{ if(stopRequested) finish(); }; try { recognition.start(); } catch { recognition=null; } } timer=setInterval(()=>{ seconds+=1; const elapsed=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`; setStatus(`Listening... Click mic again to stop · ${elapsed}`); },1000); return; } recording=false; stopRequested=true; clearInterval(timer); setStatus('Got your voice, transcribing...'); if(recognition){ try { recognition.stop(); } catch {} } setTimeout(finish,500); }); }
     function renderFaqs(){document.getElementById('faqList').innerHTML=state.faqs.map(f=>`<div class="list-item"><strong>${esc(f.question)}</strong><p>${esc(f.answer)}</p><span class="badge">${esc(f.source)}</span></div>`).join('');}
     function renderTickets(){document.getElementById('ticketList').innerHTML=state.tickets.map(t=>`<div class="list-item"><strong>${esc(t.id)} · ${esc(t.title)}</strong><p>${esc(t.evidence)}</p><span class="badge">${esc(t.priority)} · ${esc(t.status)} · demo only</span></div>`).join('');}
+    async function hydrateStarterConversation() { try { const supportContext=await collectSupportContext(starterQuestion); const status=walletSurfaceFromContext(supportContext,/brave/i); const bubble=document.querySelector('#chatHistory .chat-turn.assistant .chat-bubble .answer-block'); if (!status || !bubble) return; bubble.innerHTML=`<p class="answer-lead">Got it - Brave. Since Brave is Chromium like Chrome, let's do the Chrome fix...</p><p>Try refresh and Connect again. ${esc(status.surface)} is documented; what do you see now?</p>`; } catch {} }
     document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));document.getElementById(btn.dataset.view).classList.add('active');}));
     document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',(e)=>{e.preventDefault(); const target=link.dataset.viewLink; document.querySelector(`.nav button[data-view="${target}"]`)?.click();}));
     document.querySelectorAll('.panel-meta').forEach(label=>{ if(label.textContent.includes('AI CONNECT / MCP READY')) label.textContent='READY'; }); document.querySelectorAll('.demo-cta strong').forEach(label=>{ if(label.textContent.trim()==='Demo mode is ready') label.textContent='Start here'; }); document.querySelectorAll('.demo-cta span').forEach(label=>{ if(label.textContent.includes('Uses the local support docs, memory, and support-tool workflow.')) label.textContent='No sign-in required.'; }); document.querySelectorAll('.demo-label').forEach(label=>{ label.textContent='Example conversation'; });
     document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{const isFocused=btn.closest('.subview').id==='copilot'; const input=document.getElementById(isFocused?'question2':'question'); input.value=btn.textContent; input.focus();}));
     document.querySelectorAll('[data-demo-focus]').forEach(btn=>btn.addEventListener('click',()=>{ const input=document.getElementById(btn.dataset.demoFocus); input?.focus(); input?.scrollIntoView({behavior:'smooth',block:'center'}); }));
-    wireForm('askForm','question','chatHistory'); wireForm('askForm2','question2','chatHistory2'); uploadScreenshot('screenshot','chatHistory'); uploadScreenshot('screenshot2','chatHistory2'); wireVoice('voiceButton','question','askForm','chatHistory','voiceStatus'); wireVoice('voiceButton2','question2','askForm2','chatHistory2','voiceStatus2'); loadData();
+    wireForm('askForm','question','chatHistory'); wireForm('askForm2','question2','chatHistory2'); uploadScreenshot('screenshot','chatHistory'); uploadScreenshot('screenshot2','chatHistory2'); wireVoice('voiceButton','question','askForm','chatHistory','voiceStatus'); wireVoice('voiceButton2','question2','askForm2','chatHistory2','voiceStatus2'); hydrateStarterConversation(); loadData();
   </script>
 </body>
 </html>
