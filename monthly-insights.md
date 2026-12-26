@@ -1,6 +1,6 @@
 # Monthly support insights — portfolio demo
 
-**Scope:** Illustrative analysis built from public AI Connect documentation and public GitHub issue evidence reviewed on 25 December 2026. It is not TensorPass internal data.
+**Scope:** Portfolio analysis built from public AI Connect documentation and public GitHub issue evidence reviewed on 25 December 2026. It is not TensorPass internal data.
 
 ## Top five questions a support queue would likely receive
 

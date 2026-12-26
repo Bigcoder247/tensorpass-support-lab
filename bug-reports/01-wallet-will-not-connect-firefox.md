@@ -1,4 +1,4 @@
-# Illustrative bug report: wallet will not connect in Firefox
+# Support bug report draft: wallet will not connect in Firefox
 
 **Status:** Draft for reproduction — not an official TensorPass report.
 
@@ -38,7 +38,7 @@ Use a clean Firefox profile, install the documented wallet path, open the exampl
 The page requests approval and receives the connected state.
 
 ## Actual
-The connection does not complete in the illustrative scenario; reproduction is still required.
+The connection does not complete in the reported scenario; reproduction is still required.
 
 ## Workaround
 Allow popups, retry in a clean profile, and compare with a supported Chromium browser.

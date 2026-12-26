@@ -1,4 +1,4 @@
-# Illustrative bug report: site key not working
+# Support bug report draft: site key not working
 
 **Status:** Draft for reproduction — not an official TensorPass report.
 
@@ -31,7 +31,7 @@ Create or copy the key, add it to the client, deploy, publish the documented key
 The client receives the public key and the domain check discovers the published key.
 
 ## Actual
-The key is configured but expected behaviour is not visible in the illustrative scenario; evidence is still required.
+The key is configured but expected behaviour is not visible in the reported scenario; evidence is still required.
 
 ## Workaround
 Verify the deployed origin, key prefix, exact file path, response body, and discovery interval with secrets redacted.

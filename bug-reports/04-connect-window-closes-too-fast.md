@@ -1,4 +1,4 @@
-# Illustrative bug report: connect window closes too fast
+# Support bug report draft: connect window closes too fast
 
 **Status:** Draft for reproduction — not an official TensorPass report.
 
@@ -26,7 +26,7 @@ Follow the investigation sequence in a clean browser profile, first with popups 
 The approval window remains available long enough to approve the site.
 
 ## Actual
-The window closes before approval in the illustrative scenario; reproduction is required.
+The window closes before approval in the reported scenario; reproduction is required.
 
 ## Workaround
 Allow popups, retry from a clean profile, and compare with the public example.

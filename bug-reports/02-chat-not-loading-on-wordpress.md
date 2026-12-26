@@ -1,4 +1,4 @@
-# Illustrative bug report: chat not loading on WordPress
+# Support bug report draft: chat not loading on WordPress
 
 **Status:** Draft for reproduction — not an official TensorPass report.
 
@@ -32,7 +32,7 @@ Expected: the documented WordPress or Web Components integration displays a chat
 The chat entry point loads and returns an answer after the MCP endpoint responds.
 
 ## Actual
-The page renders without a usable chat in the illustrative scenario; clean reproduction is required.
+The page renders without a usable chat in the reported scenario; clean reproduction is required.
 
 ## Workaround
 Verify the site key, configured MCP path, and public example before escalating.

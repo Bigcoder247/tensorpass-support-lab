@@ -1,4 +1,4 @@
-# Illustrative bug report: AI Wallet crashes on iPhone
+# Support bug report draft: AI Wallet crashes on iPhone
 
 **Status:** Draft for reproduction — not an official TensorPass report.
 
@@ -34,7 +34,7 @@ Acknowledge the impact, avoid asking for passwords or recovery words, and provid
 The visitor reaches approval or connected state without the app closing.
 
 ## Actual
-The app closes or becomes unavailable in the illustrative scenario; independent reproduction is required.
+The app closes or becomes unavailable in the reported scenario; independent reproduction is required.
 
 ## Workaround
 Try Safari and the app browser separately, record versions, and compare with a supported desktop browser.
