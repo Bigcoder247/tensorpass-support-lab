@@ -78,7 +78,7 @@ export async function buildServer() {
 export default async function handler(req, res) {
   const requestPath = String(req.url || '/').split('?')[0];
   if (requestPath === '/api/mcp') {
-    const { default: mcpHandler } = await import('./api/mcp.mjs');
+    const { default: mcpHandler } = await import('./api/mcp.js');
     return mcpHandler(req, res);
   }
   const file = requestPath === '/' ? 'index.html' : requestPath.replace(/^\//, '');

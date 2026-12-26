@@ -3,6 +3,6 @@
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "data/*.json", "use": "@vercel/static" },
-    { "src": "api/mcp.mjs", "use": "@vercel/node" }
+    { "src": "api/mcp.js", "use": "@vercel/node" }
   ]
 }
