@@ -75,7 +75,3 @@ export async function buildServer() {
   return server;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const server = await buildServer();
-  await server.connect(new StdioServerTransport());
-}
