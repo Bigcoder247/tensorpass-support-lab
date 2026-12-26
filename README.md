@@ -39,9 +39,9 @@ Then open the local URL shown by Vercel. The no-login demo chat is available imm
 
 ## AI Connect configuration
 
-The repository does not contain a TensorPass site key. The page therefore labels the no-login experience as **Demo mode** and labels the visitor-owned connection as **Optional AI Connect mode**. It does not claim that the visitor’s ChatGPT or Claude connection is live without a real public site key.
+The deployed page includes a public TensorPass site key and one AI Connect Web Component. The no-login Support Copilot remains available for immediate testing, while the AI Connect mode uses the visitor’s own connected AI account and reads this project’s tools through `/api/mcp`.
 
-If a real public key is supplied by the project owner, configure it in the deployment according to the current AI Connect documentation before enabling that mode. Never commit a secret or invent a key. The support MCP endpoint is `/api/mcp`.
+The site key is public client configuration, not a provider secret. No ChatGPT, Claude, or OpenAI provider key is stored in this project. The support MCP endpoint is `/api/mcp`.
 
 ## MCP tools
 

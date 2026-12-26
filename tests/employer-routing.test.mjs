@@ -49,19 +49,17 @@ test('unsupported and personal gates do not call the help-doc tool', () => {
   assert.match(html, /function blockedReply\(\) \{ return .*TensorPass, AI Wallet, and AI Connect/);
 });
 
-test('the no-key state is explicit and the page has no duplicate AI Connect element', () => {
-  assert.match(html, /Optional AI Connect mode/);
-  assert.match(html, /No public TensorPass site key is configured/);
-  assert.doesNotMatch(html, /Powered by AI Connect/);
-  assert.match(html, /href="https:\/\/plan\.tensorpass\.app\/sites"/);
-  assert.match(html, /Create \/ approve site key/);
-  assert.doesNotMatch(html, /<script[^>]+aiconnect-elements/);
-  assert.equal((html.match(/<aiconnect-chat\b/g) || []).length, 0);
+test('the public site key and one real AI Connect component are configured', () => {
+  assert.match(html, /data-site-key="tpk_[^"]+"/);
+  assert.match(html, /<aiconnect-chat\b/);
+  assert.equal((html.match(/<aiconnect-chat\b/g) || []).length, 1);
+  assert.match(html, /mcp="\/api\/mcp"/);
+  assert.doesNotMatch(html, /No public TensorPass site key is configured/);
 });
 
 test('README matches the current runtime and avoids retired copy', () => {
   assert.match(readme, /npm start/);
   assert.match(readme, /draft for review/);
-  assert.match(readme, /Optional AI Connect mode/);
+  assert.match(readme, /AI Connect mode uses the visitor's own connected AI account/i);
   assert.doesNotMatch(readme, /screen-recording route|what we know|what to ask next|when to escalate|illustrative demo records/i);
 });
