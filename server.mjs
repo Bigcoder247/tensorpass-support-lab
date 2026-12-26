@@ -57,12 +57,14 @@ export async function buildServer() {
   const server = new McpServer({ name: 'tensorpass-support-lab', version: '0.1.0' });
   server.tool('search_help_docs', 'Search the Support Lab knowledge base. Returns ranked FAQ matches with source links.', { query: z.string().min(1) }, async ({ query }) => {
     const results = searchHelpDocs(query, docs);
-    return { content: [{ type: 'text', text: JSON.stringify({ demoOnly: true, results }, null, 2) }] };
+    return { content: [{ type: 'text', text: JSON.stringify({ results }, null, 2) }] };
   });
-  server.tool('check_wallet_status', 'Check illustrative browser/device status data. Use all for Chrome, Firefox, iPhone and Android. This is not a live TensorPass status feed.', { surface: z.string().min(1) }, async ({ surface }) => {
+  const walletTool = async ({ surface }) => {
     const result = await checkWalletStatus(surface);
-    return { content: [{ type: 'text', text: JSON.stringify({ demoOnly: true, result }, null, 2) }] };
-  });
+    return { content: [{ type: 'text', text: JSON.stringify({ result }, null, 2) }] };
+  };
+  server.tool('check_wallet_status', 'Check the documented AI Wallet browser and device guidance. Use all for Chrome, Firefox, iPhone and Android.', { surface: z.string().min(1) }, walletTool);
+  server.tool('check_wallet', 'Check the documented AI Wallet browser and device guidance. Use all for Chrome, Firefox, iPhone and Android.', { surface: z.string().min(1) }, walletTool);
   server.tool('create_bug_report', 'Create a structured local draft incident record for review; it does not open a GitHub issue.', {
     title: z.string().min(1), severity: z.string().min(1), environment: z.string().min(1), steps: z.string().min(1),
     expected: z.string().min(1), actual: z.string().min(1), workaround: z.string().min(1),

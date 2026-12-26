@@ -6,9 +6,9 @@ Built with AI Connect | MCP tools: search_help_docs, check_wallet_status, create
 
 **Live demo:** https://tensorpass-support-lab.vercel.app
 
-**A support-operations companion for TensorPass AI Connect.**
+**A support-operations companion built on TensorPass AI Connect.**
 
-> **Portfolio note:** This is an independent, demo-only project built from public AI Connect documentation and public GitHub issue evidence. It is not an official TensorPass product, does not use production access, and does not claim to resolve any TensorPass issue.
+> **Portfolio note:** This is an independent project, not an official TensorPass product. It uses the public AI Connect SDK pattern, a public MCP endpoint, and visitor-owned AI accounts; it does not claim access to TensorPass internal systems.
 
 ## What this demonstrates
 
@@ -32,7 +32,7 @@ npm test
 npx serve .
 ```
 
-The browser demo uses local JSON data only. The optional AI Connect path is shown in the interface as a clearly labelled integration note; no key is embedded in this portfolio project.
+The browser uses the AI Connect Web Component with `/api/mcp`. The MCP server exposes the support tools from this repository, while the visitor's connected AI account performs the reasoning. A TensorPass site key must be configured in deployment for the visitor-wallet connection to be enabled.
 
 ## MCP server
 
