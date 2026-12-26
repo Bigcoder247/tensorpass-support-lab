@@ -297,6 +297,7 @@
     function search(query) { const normalized=query.trim().toLowerCase(); const words=normalized.split(/\s+/).filter(Boolean); return state.faqs.map((doc)=>{ const q=doc.question.toLowerCase(); const a=doc.answer.toLowerCase(); const s=doc.source.toLowerCase(); const score=words.reduce((n,w)=>n+(q.includes(w)?4:0)+(a.includes(w)?1:0)+(s.includes(w)?.25:0),0)+(q.includes(normalized)?5:0)+(a.includes(normalized)?2:0); return {doc,score}; }).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,3); }
     const formatAnswer = (value) => esc(value).replace(/\n/g, '<br>');
     function normalize(query) { return query.trim().toLowerCase().replace(/[!?.,]+/g,' ').replace(/\s+/g,' ').trim(); }
+    function isTroubleshootingFollowup(query) { const lower=normalize(query); return /i tried|didn.t work|did not work|still not|still fail|no luck|same problem|after (i )?refresh|refresh(ed|ing)?.*(not|didn.t|did not)|keeps? failing|still can.t|still cant/.test(lower); }
     function recordFacts(query) {
       const lower=normalize(query);
       if (/\bchrome\b/.test(lower)) conversationFacts.browser='Chrome';
@@ -307,9 +308,9 @@
       if (/\biphone\b|\bios\b/.test(lower)) conversationFacts.device='iPhone';
       if (/\bandroid\b/.test(lower)) conversationFacts.device='Android';
       if ((conversationFacts.browser || conversationFacts.device) && !conversationFacts.lastIntent) conversationFacts.lastIntent='wallet-connect';
-      if (/wallet|connect|cant connect|can't connect|no work|not working|fail/.test(lower)) conversationFacts.lastIntent='wallet-connect';
+      if (/wallet|connect|cant connect|can't connect|no work|not working|fail/.test(lower) || isTroubleshootingFollowup(query)) conversationFacts.lastIntent='wallet-connect';
       conversationFacts.lastQuestion=query;
-      if (/^(no|nope|nah|still no|it no work|not working|still fails)$/.test(lower)) conversationFacts.lastFix=Math.max(conversationFacts.lastFix,1);
+      if (/^(no|nope|nah|still no|it no work|not working|still fails)$/.test(lower) || isTroubleshootingFollowup(query)) conversationFacts.lastFix=Math.max(conversationFacts.lastFix,1);
     }
     function previousUserText() { for (let i=memory.length-1;i>=0;i-=1) if(memory[i].role==='user') return memory[i].text; return ''; }
     const conversationSessions=[];
@@ -338,7 +339,7 @@
       const normalized=normalize(query);
       if (isSmallTalk(query)) return 'small-talk';
       if (isBlockedIntent(query) || /meaning\s*of\s*life|tell\s*me\s*a\s*joke/.test(normalized)) return 'blocked';
-      if (isProductQuestion(query) || (conversationFacts.lastIntent==='wallet-connect' && /^(no|nope|nah|still no|i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized))) return 'product';
+      if (isProductQuestion(query) || isTroubleshootingFollowup(query) || (conversationFacts.lastIntent==='wallet-connect' && /^(no|nope|nah|still no)$/.test(normalized))) return 'product';
       if (isUnclearMessage(query)) return 'unclear';
       return 'unsupported';
     }
@@ -360,7 +361,7 @@
     function isUnclearMessage(query) { const lower=normalize(query); return (/^(i am using|i'm using|using)\b/.test(lower) || lower==='tab' || lower==='browser' || lower.split(' ').length<=3) && !/wallet|connect|chatgpt|wordpress|site key|ai connect/.test(lower); }
     function humanAnswer(doc, query) {
       const lower=normalize(query);
-      const retrying=/i tried that|it didn't work|it did not work|still not working|still fails|^no$|^nope$/.test(lower);
+      const retrying=isTroubleshootingFollowup(query) || /^no$|^nope$/.test(lower);
       if (lower.includes('wallet') && (lower.includes('connect') || lower.includes('fail') || lower.includes('cant'))) {
         return retrying ? `<p class="answer-lead">Okay, since that didn't work, let's try the next one.</p><p class="answer-step"><strong>Check you are signed into ChatGPT or Claude, then try Connect again.</strong></p><p>Tell me what you see now — a blank screen or an error?</p>` : `<p class="answer-lead">Got it — your wallet won't connect.</p><p>Are you on Chrome, Firefox, or iPhone?</p>`;
       }
@@ -383,7 +384,7 @@
       if (normalized==='good evening') return `<div class="answer-block"><p>Good evening! Tell me what happened and we'll fix it together.</p></div>`;
       if (normalized==='how far') return `<div class="answer-block"><p>Hey! What are we fixing today?</p></div>`;
       if (/^(thanks|thank you|thanks a lot|okay|ok|it worked|it works|thanks it worked)$/.test(normalized)) return `<div class="answer-block"><p>Glad it worked! Anything else you need help with?</p></div>`;
-      if (/^(i tried that|it didn't work|it did not work|still not working|still fails)$/.test(normalized)) return `<div class="answer-block"><p>Okay, thanks for trying that. Since that didn't work, let's try the next fix. Tell me what you see now — a blank screen or an error?</p></div>`;
+      if (isTroubleshootingFollowup(query)) return `<div class="answer-block"><p class="answer-lead">Okay, thanks for trying that. Since refreshing didn't fix it, let's try the next fix.</p><p class="answer-step"><strong>Check that you are signed into ChatGPT or Claude, then try Connect again.</strong></p><p>What do you see now — a blank screen or an error?</p></div>`;
       if (normalized.includes('brave') && conversationFacts.lastIntent==='wallet-connect') { const status=walletSurfaceFromContext(supportContext,/brave/i); return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Brave — Brave follows the Chrome steps.</p><p class="answer-step"><strong>${status?.status==='documented'?'Refresh the page and click Connect again.':'Refresh the page and click Connect again, then tell me what you see.'}</strong></p><p>Did it work?</p></div>`; }
       if (normalized==='chrome' && conversationFacts.lastIntent==='wallet-connect') { const status=Array.isArray(supportContext.wallet?.result)&&supportContext.wallet.result.some(item=>/chrome|brave|edge/i.test(item.surface)); return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Chrome — perfect, let's do the Chrome fix.</p><p class="answer-step"><strong>${status?'Refresh the page and click Connect again.':'Refresh the page and click Connect again, then tell me what you see.'}</strong></p><p>Did it work?</p></div>`; }
       if (normalized==='firefox' && conversationFacts.lastIntent==='wallet-connect') return `<div class="answer-block"><p class="answer-lead">Thanks, you're on Firefox — let's try the Firefox fix.</p><p class="answer-step"><strong>Refresh the page and click Connect again.</strong></p><p>Tell me what you see after that.</p></div>`;
@@ -427,7 +428,7 @@
     document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{const isFocused=btn.closest('.subview').id==='copilot'; const input=document.getElementById(isFocused?'question2':'question'); input.value=btn.textContent; input.focus();}));
     document.querySelectorAll('[data-demo-focus]').forEach(btn=>btn.addEventListener('click',()=>{ const input=document.getElementById(btn.dataset.demoFocus); input?.focus(); input?.scrollIntoView({behavior:'smooth',block:'center'}); }));
     const aiConnectSummary=document.querySelector('.connect-option summary'); if(aiConnectSummary) aiConnectSummary.textContent='Use your own AI with AI Connect';
-    const aiConnectNote=document.querySelector('.connect-unavailable'); if(aiConnectNote) aiConnectNote.textContent='A TensorPass sign-in alone is not enough to answer questions. Install AI Wallet in Brave and connect ChatGPT, Claude, or Gemini, or sign in with OpenRouter. The no-login demo above is ready when you just want to test the support conversation.';
+    const aiConnectNote=document.querySelector('.connect-unavailable'); if(aiConnectNote) { const walletLink='<a href="https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge" target="_blank" rel="noreferrer">Install AI Wallet for Brave</a>'; aiConnectNote.innerHTML=window.aiwallet?.isAIWallet ? 'AI Wallet is detected. Connect ChatGPT, Claude, or Gemini, or sign in with OpenRouter. The no-login demo above is ready when you just want to test the support conversation.' : `This browser has no AI Wallet yet. ${walletLink} and connect ChatGPT, Claude, or Gemini, or sign in with OpenRouter. The no-login demo above is ready when you just want to test the support conversation.`; }
     const aiConnectElement=document.querySelector('aiconnect-chat'); if(aiConnectElement) aiConnectElement.setAttribute('free-answers','false');
     ensureSupportBotIdentity();
     const cleanStarterHtml=document.getElementById('chatHistory').innerHTML;
